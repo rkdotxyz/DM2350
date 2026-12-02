@@ -1,4 +1,7 @@
-/* Flattens a finished session into one row per sound heard (40 rows), ready for a database table or CSV. */
+/* "A"/"B" → that set's version; "none"/"same" pass through. */
+const versionOf = (B, choice) => (choice === 'A' || choice === 'B' ? B.sets['AB'.indexOf(choice)].version : choice || '');
+
+/* Flattens a finished session into one row per sound heard (40 rows). Keys match the Responses tab headers. */
 export function toRows(s) {
   const out = [];
   s.blocks.forEach((B, bi) =>
@@ -25,8 +28,10 @@ export function toRows(s) {
           pleasant: B.ratings[X.label].pleasant || '',
           annoying: B.ratings[X.label].annoying || '',
           fit: B.ratings[X.label].fit || '',
-          preferred: B.prefer,
-          easier: B.easier,
+          preferred_set: B.prefer,
+          preferred_version: versionOf(B, B.prefer),
+          easier_set: B.easier,
+          easier_version: versionOf(B, B.easier),
           family_rank: s.ranking.indexOf(B.family) + 1,
         });
       })));

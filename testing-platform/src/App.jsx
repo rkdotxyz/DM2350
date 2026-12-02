@@ -6,8 +6,8 @@ import FamilyBlock from './screens/FamilyBlock.jsx';
 import General from './screens/General.jsx';
 import Feedback from './screens/Feedback.jsx';
 import ThankYou from './screens/ThankYou.jsx';
-import { createSession, loadSaved, saveProgress } from './lib/session.js';
-import { submitSession } from './lib/api.js';
+import { createSession, loadSaved, saveProgress, uid } from './lib/session.js';
+import { submitSession, assignMapping, flushPending } from './lib/api.js';
 import { stop } from './audio/player.js';
 
 /* Stages: intro → speaker → block (×4) → general → feedback → done */
@@ -31,13 +31,18 @@ export default function App() {
   const update = useCallback((fn) => setSession((s) => { const n = structuredClone(s); fn(n); return n; }), []);
   const go = (stage) => { stop(); update((s) => { s.stage = stage; }); };
 
+  useEffect(() => { flushPending(); }, []); /* resend anything that failed to send last time */
   useEffect(() => { if (session) saveProgress(session); }, [session]);
   const stageKey = session ? `${session.stage}-${session.blockIndex}` : 'intro';
   useEffect(() => { window.scrollTo(0, 0); }, [stageKey]);
 
   let view;
   if (!session) {
-    view = <Intro resumable={!!saved} onResume={() => setSession(saved)} onBegin={(info) => setSession(createSession(info))} />;
+    view = <Intro resumable={!!saved} onResume={() => setSession(saved)} onBegin={async (info) => {
+      const sessionId = uid();
+      const { mapping, source } = await assignMapping(sessionId, info.participantId.trim());
+      setSession(createSession({ ...info, sessionId, mapping, mappingSource: source }));
+    }} />;
   } else if (session.stage === 'speaker') {
     view = <SpeakerCheck session={session} update={update} onDone={() => go('block')} />;
   } else if (session.stage === 'block') {

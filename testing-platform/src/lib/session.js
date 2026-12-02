@@ -1,5 +1,5 @@
 /* A participant session: all randomization is decided once, here, and stored with the answers. */
-import { FAMILIES, STATE_IDS, MAPPINGS } from '../study/design.js';
+import { FAMILIES, STATE_IDS } from '../study/design.js';
 
 export const shuffle = (a) => {
   a = a.slice();
@@ -9,18 +9,19 @@ export const shuffle = (a) => {
   }
   return a;
 };
-const pick = (a) => a[Math.floor(Math.random() * a.length)];
-const uid = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`);
+export const uid = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`);
 
-export function createSession({ participantId, device, listening }) {
+/* mapping comes from the backend counter (or its fallback), see lib/api.js */
+export function createSession({ sessionId, participantId, device, listening, mapping, mappingSource }) {
   const familyOrder = shuffle(FAMILIES.map((f) => f.id));
   return {
-    sessionId: uid(),
+    sessionId,
     participantId: participantId.trim(),
     device,
     listening,
     consent: true,
-    mapping: pick(MAPPINGS),
+    mapping,
+    mappingSource,
     startedAt: new Date().toISOString(),
     finishedAt: null,
     userAgent: navigator.userAgent,

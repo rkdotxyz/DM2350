@@ -30,7 +30,7 @@ Progress is saved in the browser, so a reload offers "Resume".
 | Family order | Tonal, Living, Vessel, Insects shuffled |
 | Set A / Set B | Which of concrete / synthesized is Set A is random per family |
 | Sound order | The 5 battery states are shuffled separately within every set |
-| Pitch mapping (RQ3) | Each participant randomly gets `normal` or `inverted` (pitches mirrored around 330 Hz) |
+| Pitch mapping (RQ3) | Alternates `normal` / `inverted` through a backend counter, keeping a 50/50 split (pitches mirrored around 330 Hz) |
 
 Participants only see "Family 1–4" (order heard), never the family names.
 
@@ -54,17 +54,22 @@ and list each path in `public/sounds/manifest.json`, e.g. `["normal/tonal/concre
 |---|---|
 | `src/study/design.js` | States, families, the shared pitch/rhythm score |
 | `src/lib/session.js` | Creates a randomized session; saves progress locally |
-| `src/lib/results.js` | Flattens a session into 40 rows (one per sound) |
-| `src/lib/api.js` | `submitSession()` — **the backend hook**; currently stores to localStorage |
+| `src/lib/results.js` | Flattens a session into 40 rows (one per sound), matching the Responses tab |
+| `src/lib/api.js` | Backend calls: pitch-mapping counter and submitting results |
+| `apps-script/Code.gs` | The backend: Google Apps Script attached to the results Sheet ([setup](SETUP.md)) |
 | `src/audio/` | Placeholder synthesis, file loading, single-sound player |
 | `src/screens/` | One component per step |
 
-## Data per sound row
+## Backend and data
 
-`session_id, participant_id, mapping, device, listening, family_position, family, set, version, sound_position, designed_state, response, matches_design, plays, rt_ms, changes, pleasant, annoying, fit, preferred, easier, family_rank`
+Results go to the **DM2350 Testing Database** Google Sheet: `Sessions` (one row per participant), `Responses`
+(40 rows per participant), `Contacts` (kept apart from answers), `Assignments` (the 50/50 pitch-mapping counter),
+and an `Overview` tab with live counts. Setup and the counter are explained in [SETUP.md](SETUP.md).
 
-Session-level data (speaker check, about-you answers, feedback, contact) is in the full session object sent alongside the rows. Contact details should be stored apart from answers when the backend is added.
+`VITE_BACKEND_URL` and `VITE_BACKEND_KEY` in `.env.production` point the app at the script. Without a URL (local dev),
+results stay in the browser.
 
-## Next: backend
+## Hosting
 
-Replace the body of `submitSession` in `src/lib/api.js` with a POST to the database.
+Every push to `main` that touches `testing-platform/` builds and publishes the site with GitHub Pages
+(`.github/workflows/deploy-testing-platform.yml`).

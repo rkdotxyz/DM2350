@@ -27,7 +27,14 @@ export default function Intro({ onBegin, resumable, onResume }) {
   const [device, setDevice] = useState('');
   const [listening, setListening] = useState('');
   const [consent, setConsent] = useState(false);
+  const [starting, setStarting] = useState(false);
   const ready = pid.trim() && device && listening && consent;
+  const begin = async (e) => {
+    e.preventDefault();
+    if (!ready || starting) return;
+    setStarting(true);
+    try { await onBegin({ participantId: pid, device, listening }); } finally { setStarting(false); }
+  };
 
   return (
     <>
@@ -67,7 +74,7 @@ export default function Intro({ onBegin, resumable, onResume }) {
         </div>
       </section>
 
-      <form className="card" onSubmit={(e) => { e.preventDefault(); if (ready) onBegin({ participantId: pid, device, listening }); }}>
+      <form className="card" onSubmit={begin}>
         <div className="card-head"><h2>Before you start</h2></div>
         <div className="fields">
           <label className="fld">Participant ID
@@ -91,7 +98,7 @@ export default function Intro({ onBegin, resumable, onResume }) {
           <span>I agree to take part, and my answers can be used for this KTH DM2350 course project. I can stop at any time.</span>
         </label>
         <div className="actions">
-          <button className="btn pri" type="submit" disabled={!ready}>Begin</button>
+          <button className="btn pri" type="submit" disabled={!ready || starting}>{starting ? 'Starting…' : 'Begin'}</button>
           {!ready && <span className="mut sm">Fill in all fields and agree to continue.</span>}
         </div>
       </form>

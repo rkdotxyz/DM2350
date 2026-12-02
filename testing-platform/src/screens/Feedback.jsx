@@ -17,7 +17,7 @@ export default function Feedback({ session, update, onSubmit }) {
     if (!ready) return;
     setSending(true);
     setError('');
-    try { await onSubmit(); } catch { setError('Could not send your answers. Check your connection and try again.'); setSending(false); }
+    try { await onSubmit(); } catch { setError('Could not send your answers. They are saved on this device; check your connection and press Submit again.'); setSending(false); }
   };
 
   const status = error || (!tried ? '' : !emailOk ? 'Check the email address.' : needsContact ? 'Add an email so we can reach you for the follow-up.' : '');
