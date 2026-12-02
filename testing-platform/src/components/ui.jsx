@@ -1,5 +1,23 @@
-import { Play, Stop } from '@phosphor-icons/react';
+import { useState } from 'react';
+import { Play, Stop, ArrowRight } from '@phosphor-icons/react';
 import { usePlayingKey } from '../audio/player.js';
+
+/* Plain Next button at the end of a page. If something is unanswered it says so and scrolls to the first [data-missing]. */
+export function NextButton({ complete, onNext, message, children, type = 'button' }) {
+  const [tried, setTried] = useState(false);
+  const click = (e) => {
+    if (complete) { if (type !== 'submit') onNext?.(); return; }
+    e.preventDefault();
+    setTried(true);
+    document.querySelector('[data-missing]')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+  return (
+    <div className="actions next">
+      <button type={type} className="btn pri" onClick={click}>{children} <ArrowRight size={16} weight="bold" /></button>
+      {tried && !complete && <span className="warn-msg" role="alert">{message}</span>}
+    </div>
+  );
+}
 
 /* Round play/stop button; shows "stop" while its own key is the one playing. */
 export function PlayButton({ playKey, onClick, label, disabled, large }) {
@@ -30,7 +48,7 @@ export function Chips({ name, options, value, onChange, label }) {
 /* 1–7 rating scale with end labels. */
 export function Scale({ name, value, onChange, label, ends }) {
   return (
-    <div>
+    <div className="scale-wrap">
       <div className="scale" role="radiogroup" aria-label={label}>
         {[1, 2, 3, 4, 5, 6, 7].map((v) => (
           <label key={v}>

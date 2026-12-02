@@ -6,19 +6,21 @@ export default function Feedback({ session, update, onSubmit }) {
   const { feedback, contact } = session;
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
+  const [tried, setTried] = useState(false);
   const emailOk = !contact.email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email.trim());
   const needsContact = contact.interview === 'Yes' && !contact.email.trim();
   const ready = emailOk && !needsContact && !sending;
 
   const submit = async (e) => {
     e.preventDefault();
+    setTried(true);
     if (!ready) return;
     setSending(true);
     setError('');
     try { await onSubmit(); } catch { setError('Could not send your answers. Check your connection and try again.'); setSending(false); }
   };
 
-  const status = error || (!emailOk ? 'Check the email address.' : needsContact ? 'Add an email so we can reach you for the follow-up.' : 'Everything on this page is optional.');
+  const status = error || (!tried ? '' : !emailOk ? 'Check the email address.' : needsContact ? 'Add an email so we can reach you for the follow-up.' : '');
 
   return (
     <form className="stack" style={{ gap: 18 }} onSubmit={submit}>
@@ -58,14 +60,13 @@ export default function Feedback({ session, update, onSubmit }) {
               onChange={(e) => update((s) => { s.contact.email = e.target.value; })} />
           </label>
         </div>
+        <div className="actions next">
+          <button className="btn pri" type="submit" disabled={sending}>
+            {sending ? 'Sending…' : 'Submit answers'} <PaperPlaneRight size={16} weight="bold" />
+          </button>
+          {status && <span className="warn-msg" role="alert">{status}</span>}
+        </div>
       </section>
-
-      <div className="actionbar">
-        <span role="status">{status}</span>
-        <button className="btn pri" type="submit" disabled={!ready}>
-          {sending ? 'Sending…' : 'Submit answers'} <PaperPlaneRight size={16} weight="bold" />
-        </button>
-      </div>
     </form>
   );
 }

@@ -1,5 +1,5 @@
-import { ArrowUp, ArrowDown, ArrowRight } from '@phosphor-icons/react';
-import { Chips, PlayButton } from '../components/ui.jsx';
+import { ArrowUp, ArrowDown } from '@phosphor-icons/react';
+import { Chips, PlayButton, NextButton } from '../components/ui.jsx';
 import { toggle } from '../audio/player.js';
 import { getSound } from '../audio/sounds.js';
 
@@ -42,22 +42,18 @@ export default function General({ session, update, onNext }) {
 
       <section className="card">
         <div className="card-head"><h2>About you</h2></div>
-        <div className="q">
+        <div className="q" data-missing={!scooterUse || undefined}>
           <div className="q-label">How often do you ride an e-scooter?</div>
           <Chips name="ride" label="E-scooter use" value={scooterUse} options={RIDE.map((v) => [v, v])}
             onChange={(v) => update((s) => { s.about.scooterUse = v; })} />
         </div>
-        <div className="q">
+        <div className="q" data-missing={!music || undefined}>
           <div className="q-label">Musical training</div>
           <Chips name="music" label="Musical training" value={music} options={MUSIC.map((v) => [v, v])}
             onChange={(v) => update((s) => { s.about.music = v; })} />
         </div>
+        <NextButton complete={!!ready} onNext={onNext} message="Please answer both questions before continuing.">Continue</NextButton>
       </section>
-
-      <div className={`actionbar${ready ? ' ready' : ''}`}>
-        <span>{ready ? 'All answered' : 'Answer both questions about you to continue'}</span>
-        <button type="button" className="btn pri" disabled={!ready} onClick={onNext}>Continue <ArrowRight size={16} weight="bold" /></button>
-      </div>
     </>
   );
 }
