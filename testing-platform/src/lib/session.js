@@ -12,14 +12,22 @@ export const shuffle = (a) => {
 export const uid = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`);
 
 /* mapping comes from the backend counter (or its fallback), see lib/api.js */
-export function createSession({ sessionId, participantId, device, listening, mapping, mappingSource }) {
+/* Short code shown on the thank-you screen; participants quote it to ask for their data to be deleted. */
+export const refCode = (sessionId) => sessionId.replace(/[^a-z0-9]/gi, '').slice(0, 8).toUpperCase();
+
+/* Version of the privacy notice the participant agreed to (date it last changed). */
+export const PRIVACY_NOTICE = '2026-12-03';
+
+export const emptyAbout = () => ({ age: '', gender: '', genderSelf: '', grewUp: '', music: '', soundWork: '', scooterUse: '', hearing: '' });
+
+export function createSession({ sessionId, participantId, device, listening, about, mapping, mappingSource }) {
   const familyOrder = shuffle(FAMILIES.map((f) => f.id));
   return {
     sessionId,
     participantId: participantId.trim(),
     device,
     listening,
-    consent: true,
+    consent: { adult: true, notice: PRIVACY_NOTICE, at: new Date().toISOString() },
     mapping,
     mappingSource,
     startedAt: new Date().toISOString(),
@@ -45,7 +53,7 @@ export function createSession({ sessionId, participantId, device, listening, map
       };
     }),
     ranking: familyOrder.slice(),
-    about: { scooterUse: '', music: '' },
+    about: { ...emptyAbout(), ...about },
     feedback: { suggestions: '', queries: '' },
     contact: { interview: '', name: '', email: '' },
   };

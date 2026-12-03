@@ -6,7 +6,11 @@
  *
  * The app sends two kinds of POST request:
  *   { action: "assign", key, sessionId, participantId }  → { ok, mapping }
- *   { action: "submit", key, session, rows }              → { ok }
+ *   { action: "submit", key, session, rows, fields }      → { ok }
+ *
+ * `fields` holds extra Sessions columns by header name (background questions, reference code…).
+ * Any of them whose column exists in the Sessions tab is written, so a new question only needs a
+ * new column in the sheet, not a script change.
  *
  * Pitch mapping counter: each new participant gets whichever mapping (normal / inverted)
  * has fewer participants so far. Finished participants always count; someone who started
@@ -101,7 +105,7 @@ function submit(b) {
 
   const started = new Date(s.startedAt);
   const finished = new Date(s.finishedAt || now);
-  appendObjects(sessions, [{
+  appendObjects(sessions, [Object.assign(extraFields(b.fields), {
     submitted_at: now,
     session_id: s.sessionId,
     participant_id: s.participantId,
@@ -125,7 +129,7 @@ function submit(b) {
     queries: s.feedback ? s.feedback.queries : '',
     follow_up_interview: s.contact ? s.contact.interview : '',
     user_agent: s.userAgent || '',
-  }]);
+  })]);
 
   const c = s.contact || {};
   if (c.name || c.email) {
@@ -141,6 +145,17 @@ function submit(b) {
 
   markFinished(s, now);
   return false;
+}
+
+/* Plain text/number values only, capped in length; the fixed columns above always win. */
+function extraFields(f) {
+  const out = {};
+  if (!f || typeof f !== 'object') return out;
+  Object.keys(f).forEach((k) => {
+    const v = f[k];
+    if (/^[a-z0-9_]{1,40}$/.test(k) && (typeof v === 'string' || typeof v === 'number')) out[k] = typeof v === 'string' ? v.slice(0, 500) : v;
+  });
+  return out;
 }
 
 function markFinished(s, now) {

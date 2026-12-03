@@ -1,10 +1,7 @@
 import { ArrowUp, ArrowDown } from '@phosphor-icons/react';
-import { Chips, PlayButton, NextButton } from '../components/ui.jsx';
+import { PlayButton, NextButton } from '../components/ui.jsx';
 import { toggle } from '../audio/player.js';
 import { getSound } from '../audio/sounds.js';
-
-const RIDE = ['Never', 'A few times', 'Monthly', 'Weekly or more'];
-const MUSIC = ['None', 'Under 2 years', '2–5 years', 'Over 5 years'];
 
 export default function General({ session, update, onNext }) {
   const n = session.blocks.length;
@@ -16,8 +13,6 @@ export default function General({ session, update, onNext }) {
     return () => getSound('low', fam, version, session.mapping);
   };
   const move = (i, d) => update((s) => { const r = s.ranking; [r[i], r[i + d]] = [r[i + d], r[i]]; });
-  const { scooterUse, music } = session.about;
-  const ready = scooterUse && music;
 
   return (
     <>
@@ -38,21 +33,7 @@ export default function General({ session, update, onNext }) {
             </li>
           ))}
         </ol>
-      </section>
-
-      <section className="card">
-        <div className="card-head"><h2>About you</h2></div>
-        <div className="q" data-missing={!scooterUse || undefined}>
-          <div className="q-label">How often do you ride an e-scooter?</div>
-          <Chips name="ride" label="E-scooter use" value={scooterUse} options={RIDE.map((v) => [v, v])}
-            onChange={(v) => update((s) => { s.about.scooterUse = v; })} />
-        </div>
-        <div className="q" data-missing={!music || undefined}>
-          <div className="q-label">Musical training</div>
-          <Chips name="music" label="Musical training" value={music} options={MUSIC.map((v) => [v, v])}
-            onChange={(v) => update((s) => { s.about.music = v; })} />
-        </div>
-        <NextButton complete={!!ready} onNext={onNext} message="Please answer both questions before continuing.">Continue</NextButton>
+        <NextButton complete onNext={onNext}>Continue</NextButton>
       </section>
     </>
   );

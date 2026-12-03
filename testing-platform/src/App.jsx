@@ -6,7 +6,7 @@ import FamilyBlock from './screens/FamilyBlock.jsx';
 import General from './screens/General.jsx';
 import Feedback from './screens/Feedback.jsx';
 import ThankYou from './screens/ThankYou.jsx';
-import { createSession, loadSaved, saveProgress, uid } from './lib/session.js';
+import { createSession, loadSaved, saveProgress, uid, refCode } from './lib/session.js';
 import { submitSession, assignMapping, flushPending } from './lib/api.js';
 import { stop } from './audio/player.js';
 
@@ -60,7 +60,7 @@ export default function App() {
       setSession(done);
     }} />;
   } else {
-    view = <ThankYou />;
+    view = <ThankYou reference={refCode(session.sessionId)} />;
   }
 
   const step = stepInfo(session);

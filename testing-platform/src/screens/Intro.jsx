@@ -1,10 +1,33 @@
 import { useState } from 'react';
-import { Clock, Headphones, Lightning } from '@phosphor-icons/react';
+import { Clock, Headphones, Lightning, ShieldCheck } from '@phosphor-icons/react';
 import StateIcon from '../components/StateIcon.jsx';
 import { STATES } from '../study/design.js';
+import { emptyAbout } from '../lib/session.js';
 
 const DEVICES = ['Laptop', 'Desktop', 'Phone', 'Tablet'];
 const LISTENING = ['Over-ear headphones', 'Earbuds / in-ear', 'Laptop or phone speaker', 'External speakers'];
+
+/* Background questions. All optional, each with "Prefer not to say" (GDPR data minimisation). */
+const NOPE = 'Prefer not to say';
+const ABOUT = [
+  { key: 'age', label: 'Age', options: ['18–24', '25–34', '35–44', '45–54', '55–64', '65 or older', NOPE] },
+  { key: 'gender', label: 'Gender', options: ['Woman', 'Man', 'Non-binary', 'Self-describe', NOPE] },
+  { key: 'grewUp', label: 'Where you mostly grew up', options: ['Sweden', 'Another Nordic country', 'Elsewhere in Europe', 'Asia', 'Middle East', 'Africa', 'North America', 'Latin America', 'Oceania', NOPE] },
+  { key: 'music', label: 'Musical training', options: ['None', 'Under 2 years', '2–5 years', 'Over 5 years', NOPE] },
+  { key: 'soundWork', label: 'Work or study with sound or audio', options: ['Yes', 'No', NOPE] },
+  { key: 'scooterUse', label: 'How often you ride an e-scooter', options: ['Never', 'A few times', 'Monthly', 'Weekly or more', NOPE] },
+];
+const HEARING = ['No', 'Yes', NOPE];
+
+const Select = ({ label, value, options, onChange, hint }) => (
+  <label className="fld">{label}
+    <select value={value} onChange={(e) => onChange(e.target.value)}>
+      <option value="">Choose…</option>
+      {options.map((o) => <option key={o}>{o}</option>)}
+    </select>
+    {hint && <span className="fld-hint">{hint}</span>}
+  </label>
+);
 
 /* The scooter's handlebar display, the thing sound replaces. */
 function Device() {
@@ -26,14 +49,17 @@ export default function Intro({ onBegin, resumable, onResume }) {
   const [pid, setPid] = useState(() => new URLSearchParams(location.search).get('pid') || '');
   const [device, setDevice] = useState('');
   const [listening, setListening] = useState('');
+  const [about, setAbout] = useState(emptyAbout);
+  const [adult, setAdult] = useState(false);
   const [consent, setConsent] = useState(false);
   const [starting, setStarting] = useState(false);
-  const ready = pid.trim() && device && listening && consent;
+  const set = (key) => (v) => setAbout((a) => ({ ...a, [key]: v }));
+  const ready = pid.trim() && device && listening && adult && consent;
   const begin = async (e) => {
     e.preventDefault();
     if (!ready || starting) return;
     setStarting(true);
-    try { await onBegin({ participantId: pid, device, listening }); } finally { setStarting(false); }
+    try { await onBegin({ participantId: pid, device, listening, about }); } finally { setStarting(false); }
   };
 
   return (
@@ -74,33 +100,64 @@ export default function Intro({ onBegin, resumable, onResume }) {
         </div>
       </section>
 
-      <form className="card" onSubmit={begin}>
-        <div className="card-head"><h2>Before you start</h2></div>
-        <div className="fields">
-          <label className="fld">Participant ID
-            <input type="text" value={pid} onChange={(e) => setPid(e.target.value)} placeholder="e.g. P07" autoComplete="off" />
+      <form className="stack" style={{ gap: 18 }} onSubmit={begin}>
+        <section className="card">
+          <div className="card-head"><h2>Before you start</h2></div>
+          <div className="fields">
+            <label className="fld">Participant ID
+              <input type="text" value={pid} onChange={(e) => setPid(e.target.value)} placeholder="e.g. P07" autoComplete="off" />
+            </label>
+            <Select label="Device" value={device} options={DEVICES} onChange={setDevice} />
+            <Select label="Listening with" value={listening} options={LISTENING} onChange={setListening} />
+          </div>
+        </section>
+
+        <section className="card">
+          <div className="card-head">
+            <h2>About you</h2>
+            <p className="mut sm">Optional. These help us see whether background changes how sounds are understood.</p>
+          </div>
+          <div className="fields two">
+            {ABOUT.map((q) => (
+              <div key={q.key} className="stack" style={{ gap: 8 }}>
+                <Select label={q.label} value={about[q.key]} options={q.options} onChange={set(q.key)} />
+                {q.key === 'gender' && about.gender === 'Self-describe' && (
+                  <input className="fld-extra" type="text" aria-label="Gender, in your own words" placeholder="In your own words"
+                    value={about.genderSelf} onChange={(e) => set('genderSelf')(e.target.value)} />
+                )}
+              </div>
+            ))}
+            <div className="span-all"><Select label="Known hearing difficulties (e.g. hearing loss, tinnitus)" value={about.hearing}
+              options={HEARING} onChange={set('hearing')}
+              hint="This counts as health information. If you answer, you agree that we use it for this study only." /></div>
+          </div>
+        </section>
+
+        <section className="card">
+          <div className="card-head">
+            <h2><ShieldCheck size={22} style={{ verticalAlign: '-3px', marginRight: 6 }} />How we handle your data</h2>
+          </div>
+          <ul className="privacy">
+            <li><b>Who:</b> a student group in the KTH course DM2350. Contact: <a href="mailto:rkbehera@kth.se">rkbehera@kth.se</a>.</li>
+            <li><b>What:</b> your answers, the background questions above, your device and browser type, and timings. No name or email unless you choose to leave them at the end.</li>
+            <li><b>Why:</b> to learn how people understand scooter sounds, for a course project. We use your data on the basis of your consent.</li>
+            <li><b>Who sees it:</b> only the four group members. It is stored in Google Sheets, and results are reported only as group totals, never per person.</li>
+            <li><b>How long:</b> everything is deleted by 31 December 2026.</li>
+            <li><b>Your rights:</b> you can stop at any time without giving a reason. You can see, correct or delete your answers, or withdraw your consent, by emailing us with the reference code shown at the end. You can also complain to the Swedish data protection authority (IMY).</li>
+          </ul>
+          <label className="consent">
+            <input type="checkbox" checked={adult} onChange={(e) => setAdult(e.target.checked)} />
+            <span>I am 18 or older.</span>
           </label>
-          <label className="fld">Device
-            <select value={device} onChange={(e) => setDevice(e.target.value)}>
-              <option value="">Choose…</option>
-              {DEVICES.map((d) => <option key={d}>{d}</option>)}
-            </select>
+          <label className="consent" style={{ marginTop: 10 }}>
+            <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+            <span>I have read how my data is handled and agree to take part.</span>
           </label>
-          <label className="fld">Listening with
-            <select value={listening} onChange={(e) => setListening(e.target.value)}>
-              <option value="">Choose…</option>
-              {LISTENING.map((d) => <option key={d}>{d}</option>)}
-            </select>
-          </label>
-        </div>
-        <label className="consent">
-          <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
-          <span>I agree to take part, and my answers can be used for this KTH DM2350 course project. I can stop at any time.</span>
-        </label>
-        <div className="actions">
-          <button className="btn pri" type="submit" disabled={!ready || starting}>{starting ? 'Starting…' : 'Begin'}</button>
-          {!ready && <span className="mut sm">Fill in all fields and agree to continue.</span>}
-        </div>
+          <div className="actions">
+            <button className="btn pri" type="submit" disabled={!ready || starting}>{starting ? 'Starting…' : 'Begin'}</button>
+            {!ready && <span className="mut sm">Fill in your participant ID, device and listening setup, and tick both boxes to continue.</span>}
+          </div>
+        </section>
       </form>
     </>
   );

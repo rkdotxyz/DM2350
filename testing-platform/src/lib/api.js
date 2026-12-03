@@ -1,6 +1,6 @@
 /* Talks to the Google Apps Script backend (see apps-script/Code.gs).
    Without VITE_BACKEND_URL (local dev) everything stays in the browser. */
-import { toRows } from './results.js';
+import { toRows, sessionFields } from './results.js';
 
 const URL = import.meta.env.VITE_BACKEND_URL || '';
 const KEY = import.meta.env.VITE_BACKEND_KEY || '';
@@ -48,7 +48,7 @@ export async function assignMapping(sessionId, participantId) {
 /* Sends a finished session. Always keeps a local copy; if sending fails the session is queued
    and retried the next time the page opens, and the error is passed on to the screen. */
 export async function submitSession(session) {
-  const payload = { session, rows: toRows(session) };
+  const payload = { session, rows: toRows(session), fields: sessionFields(session) };
   writeList(BACKUP, [...readList(BACKUP), payload]);
   if (!hasBackend) {
     console.info('[scooter-test] no backend configured; saved locally', payload);

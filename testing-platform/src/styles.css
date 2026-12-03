@@ -76,6 +76,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .fld input[aria-invalid=true] { border-color: var(--bad); }
 .fld select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%236b6f76' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 38px; }
 
+.fields.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.span-all { grid-column: 1 / -1; }
+.fld-hint { font-size: 13px; font-weight: 400; color: var(--mut); line-height: 1.4; }
+.fld-extra { width: 100%; min-height: 48px; padding: 11px 14px; border: 1px solid var(--line2); border-radius: var(--r-sm); background: var(--srf); font-size: 16px; }
+.privacy { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: 15px; color: var(--ink2); line-height: 1.5; }
+.privacy b { color: var(--ink); font-weight: 600; }
 .consent { display: flex; gap: 12px; align-items: flex-start; margin-top: 20px; padding: 14px 16px; border-radius: var(--r-sm); background: var(--srf2); font-size: 15px; cursor: pointer; }
 .consent input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--ink); flex: none; }
 
@@ -184,6 +190,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ---------- thank you ---------- */
 .done-card { display: grid; justify-items: center; text-align: center; gap: 14px; padding-block: clamp(40px, 8vw, 72px); }
 .done-card p { margin-inline: auto; }
+.ref-box { display: grid; gap: 4px; justify-items: center; max-width: 440px; padding: 16px 20px; border-radius: var(--r-md); background: var(--srf2); }
+.ref-box b { font: 600 24px "Inter Tight", Inter, sans-serif; letter-spacing: .12em; }
 .done-icon { width: 72px; height: 72px; border-radius: 50%; background: #e8f6ee; color: var(--good); display: grid; place-items: center; margin-bottom: 4px; }
 
 /* ---------- responsive ---------- */

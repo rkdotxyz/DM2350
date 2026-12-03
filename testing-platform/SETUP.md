@@ -23,6 +23,12 @@ Check it works: opening the `/exec` URL in a browser should show `{"ok":true,"se
 Edit the code, then **Deploy → Manage deployments → pencil icon → Version: New version → Deploy**. This keeps the same URL.
 Creating a *new* deployment gives a new URL, which the app would then need.
 
+## Adding a question later
+
+The app sends extra Sessions values by column name (`sessionFields` in `src/lib/results.js`). The script writes any
+of them whose column exists in the Sessions tab, so a new question needs only a new column with the matching header,
+not a script change.
+
 ## How the pitch-mapping counter works
 
 When someone clicks **Begin**, the app asks the script for a mapping. The script picks whichever of normal / inverted

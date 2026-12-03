@@ -14,12 +14,13 @@ Send participants a link. Add `?pid=P07` to pre-fill their participant ID.
 
 ## Flow
 
-1. **Intro**: participant ID, device, listening with (headphones/earbuds/speaker), consent
+1. **Intro**: participant ID, device, listening with; optional background questions (age range, gender, where they grew up,
+   musical training, sound/audio work, e-scooter use, hearing difficulties); privacy notice; 18+ and consent tick boxes
 2. **Speaker check**: play a sound, confirm "I can hear it" (or get troubleshooting tips)
 3. **4 sound families**: each shows Set A and Set B side by side; match each sound to a battery state, then preference + 1–7 ratings
-4. **General questions**: rank the 4 families, e-scooter use, musical training
+4. **General questions**: rank the 4 families
 5. **Feedback**: suggestions, questions, follow-up interview, contact details (email required only if they say yes to the interview)
-6. **Thank you**: no score; there are no right answers
+6. **Thank you**: no score; shows a reference code participants can quote to see or delete their data
 
 Progress is saved in the browser, so a reload offers "Resume".
 
@@ -87,6 +88,19 @@ and an `Overview` tab with live counts. Setup and the counter are explained in [
 
 `VITE_BACKEND_URL` and `VITE_BACKEND_KEY` in `.env.production` point the app at the script. Without a URL (local dev),
 results stay in the browser.
+
+## Personal data (GDPR)
+
+- Every background question is optional and has "Prefer not to say". Age is a range, and region of upbringing replaces nationality.
+- The hearing question is health data (special category); the form says answering it is consent to use it for this study.
+- The privacy notice on the intro screen names the contact (rkbehera@kth.se), purpose, legal basis (consent), access
+  (the 4 group members), storage (Google Sheets), the deletion date (**31 December 2026**), rights, and IMY.
+  If any of that changes, update the text in `src/screens/Intro.jsx` and `PRIVACY_NOTICE` in `src/lib/session.js`
+  (stored per participant as `privacy_notice`).
+- Answers are pseudonymous: names and emails go only to the Contacts tab. A data request comes with the reference code
+  from the thank-you screen; find it in the `reference_code` column of Sessions, then delete that session's rows in
+  Sessions, Responses, Contacts and Assignments.
+- By 31 December 2026, delete the Sheet's data and any exports or copies.
 
 ## Hosting
 

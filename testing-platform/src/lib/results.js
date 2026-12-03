@@ -1,3 +1,4 @@
+import { refCode } from './session.js';
 /* "A"/"B" → that set's version; "none"/"same" pass through. */
 const versionOf = (B, choice) => (choice === 'A' || choice === 'B' ? B.sets['AB'.indexOf(choice)].version : choice || '');
 
@@ -42,4 +43,18 @@ export function toCsv(rows) {
   if (!rows.length) return '';
   const cell = (v) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v);
   return [Object.keys(rows[0]).join(','), ...rows.map((r) => Object.values(r).map(cell).join(','))].join('\n');
+}
+
+/* Extra Sessions columns, keyed by header name. The backend writes any of these whose column exists in the sheet. */
+export function sessionFields(s) {
+  const a = s.about || {};
+  return {
+    reference_code: refCode(s.sessionId),
+    age_range: a.age || '',
+    gender: a.gender === 'Self-describe' ? `Self-described: ${a.genderSelf.trim()}` : a.gender || '',
+    grew_up_in: a.grewUp || '',
+    sound_work: a.soundWork || '',
+    hearing_difficulty: a.hearing || '',
+    privacy_notice: s.consent?.notice || '',
+  };
 }
