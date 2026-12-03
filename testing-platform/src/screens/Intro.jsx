@@ -76,9 +76,10 @@ export default function Intro({ onBegin, resumable, onResume }) {
           <div className="eyebrow">KTH DM2350 · Listening study</div>
           <h1>What is your scooter telling you?</h1>
           <p className="mut">
-            Imagine riding an e-scooter in traffic. Your eyes stay on the road, so instead of showing its battery on the
-            screen, the scooter plays a short sound. You’ll hear four families of sounds, match each one to the battery
-            state you think it means, and tell us which version you prefer.
+            Imagine it’s daytime and you’re riding an e-scooter along a busy city street, with cars, cyclists and people
+            crossing around you. Your eyes need to stay on the road, so instead of showing its battery on the screen, the
+            scooter plays a short sound. You’ll hear four families of sounds, match each one to the battery state you
+            think it means, and tell us which version you prefer.
           </p>
           <p className="mut">There are no right or wrong answers.</p>
           <div className="meta">
