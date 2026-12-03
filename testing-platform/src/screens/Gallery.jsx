@@ -17,13 +17,12 @@ function Cell({ family, version, mapping, state }) {
   const stateName = STATES.find((s) => s.id === state).name;
   return (
     <div className={`g-cell${c?.file ? '' : ' ph'}`}>
-      <span className="g-state"><StateIcon state={state} size={16} /> {stateName}</span>
-      <div className="g-cell-top">
-        <PlayButton playKey={key} label={`Play #${c?.id ?? ''} ${family} ${version} ${mapping} ${stateName}`}
-          onClick={() => toggle(key, () => getSound(state, family, version, mapping))} />
-        <b className="g-id">#{c?.id ?? '–'}</b>
+      <PlayButton playKey={key} label={`Play ${family} ${version} ${mapping} ${stateName}`}
+        onClick={() => toggle(key, () => getSound(state, family, version, mapping))} />
+      <div className="g-label">
+        <span className="g-state"><StateIcon state={state} size={16} /> {stateName}</span>
+        {!c?.file && <span className="g-tag">Placeholder</span>}
       </div>
-      {!c?.file && <span className="g-tag">Placeholder</span>}
     </div>
   );
 }
@@ -44,7 +43,7 @@ export default function Gallery() {
             <h1>All study sounds</h1>
             <p className="mut">
               Every sound as participants hear it (mono, loudness-matched), in the order of the allocation sheet.
-              Numbers match the sheet’s ID column. Grey cards have no recording yet and play a placeholder.
+              Grey cards have no recording yet and play a placeholder.
             </p>
           </div>
           <nav className="g-jump" aria-label="Families">
