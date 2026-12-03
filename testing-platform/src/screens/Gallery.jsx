@@ -1,10 +1,10 @@
 /* Researcher view: every sound in the study on one page, in sheet order
    (family → concrete/synth → normal/inverted → the five states). Not linked from the participant test. */
-import { DownloadSimple, Scooter } from '@phosphor-icons/react';
+import { Scooter } from '@phosphor-icons/react';
 import { PlayButton } from '../components/ui.jsx';
 import StateIcon from '../components/StateIcon.jsx';
 import { FAMILIES, STATES, VERSIONS, MAPPINGS } from '../study/design.js';
-import { getSound, soundKey, SOUND_BASE } from '../audio/sounds.js';
+import { getSound, soundKey } from '../audio/sounds.js';
 import { toggle } from '../audio/player.js';
 import catalog from '../study/catalog.json';
 
@@ -23,10 +23,7 @@ function Cell({ family, version, mapping, state }) {
           onClick={() => toggle(key, () => getSound(state, family, version, mapping))} />
         <b className="g-id">#{c?.id ?? '–'}</b>
       </div>
-      {c?.idea && <p className="g-idea">{c.idea}</p>}
-      {c?.file
-        ? <a className="g-file" href={SOUND_BASE + c.file} download><DownloadSimple size={13} /> {c.file.split('/').pop()}</a>
-        : <span className="g-tag">Placeholder (no recording yet)</span>}
+      {!c?.file && <span className="g-tag">Placeholder</span>}
     </div>
   );
 }
@@ -47,7 +44,7 @@ export default function Gallery() {
             <h1>All study sounds</h1>
             <p className="mut">
               Every sound as participants hear it (mono, loudness-matched), in the order of the allocation sheet.
-              Numbers match the sheet’s ID column. Sounds without a recording play the browser placeholder.
+              Numbers match the sheet’s ID column. Grey cards have no recording yet and play a placeholder.
             </p>
           </div>
           <nav className="g-jump" aria-label="Families">

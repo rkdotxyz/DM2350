@@ -221,9 +221,6 @@ main.gallery, .g-top .top-in { max-width: 1240px; }
 .g-cell .play { width: 40px; height: 40px; }
 .g-id { font-size: 15px; }
 .g-state { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--ink); }
-.g-idea { margin: 0; font-size: 13px; line-height: 1.4; color: var(--ink2); }
-.g-file { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--mut); text-decoration: none; overflow-wrap: anywhere; }
-.g-file:hover { color: var(--acc); }
 .g-tag { font-size: 12px; font-weight: 500; color: var(--warn); }
 .g-credit { margin: 0; }
 @media (max-width: 1000px) { .g-cells { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
