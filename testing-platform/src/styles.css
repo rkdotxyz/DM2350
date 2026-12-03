@@ -217,7 +217,8 @@ main.gallery, .g-top .top-in { max-width: 1240px; }
 .g-cells { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
 .g-cell { display: flex; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--srf); min-width: 0; }
 .g-cell.ph { background: var(--srf2); border-style: dashed; }
-.g-cell .play { width: 40px; height: 40px; }
+.g-cell .play { order: 2; margin-left: auto; width: 30px; height: 30px; }
+.g-cell .play svg { width: 13px; height: 13px; }
 .g-label { display: grid; gap: 2px; min-width: 0; }
 .g-state { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--ink); }
 .g-tag { font-size: 12px; font-weight: 500; color: var(--warn); }
