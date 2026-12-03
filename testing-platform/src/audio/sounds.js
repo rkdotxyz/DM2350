@@ -1,14 +1,17 @@
 /* Sound loading: a real recording if public/sounds/manifest.json lists one, otherwise the browser placeholder. */
 import { renderPlaceholder, normalise, SR } from './synth.js';
 
-const BASE = `${import.meta.env.BASE_URL}sounds/`;
+/* Sounds live next to index.html. The built site has more than one page (/, /sound-gallery/), so resolve
+   from the bundle's own location (assets/…) rather than the page URL. */
+const REL = '../sounds/';
+export const SOUND_BASE = import.meta.env.DEV ? `${import.meta.env.BASE_URL}sounds/` : new URL(REL, import.meta.url).href;
 const cache = new Map();
 let manifest = null;
 
-/* manifest.json is an array of paths like "normal/tonal/concrete/high.wav" (mapping/family/version/state.ext). */
+/* manifest.json is an array of paths like "normal/tonal/concrete/high.mp3" (mapping/family/version/state.ext; mp3, m4a or wav). */
 async function getManifest() {
   if (!manifest) {
-    manifest = fetch(`${BASE}manifest.json`, { cache: 'no-cache' })
+    manifest = fetch(`${SOUND_BASE}manifest.json`, { cache: 'no-cache' })
       .then((r) => (r.ok ? r.json() : []))
       .then((list) => {
         const m = new Map();
@@ -21,7 +24,7 @@ async function getManifest() {
 }
 
 async function loadFile(path) {
-  const res = await fetch(BASE + path);
+  const res = await fetch(SOUND_BASE + path);
   if (!res.ok) throw new Error(`Missing ${path}`);
   const decoded = await new OfflineAudioContext(1, 1, SR).decodeAudioData(await res.arrayBuffer());
   /* mix down to mono, then loudness-match like the placeholders */

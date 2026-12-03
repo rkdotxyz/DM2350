@@ -12,10 +12,10 @@ export const stateById = (id) => STATES.find((s) => s.id === id);
 
 /* Participants never see these names: families are shown as "Family 1–4" in the order heard. */
 export const FAMILIES = [
-  { id: 'tonal', name: 'Tonal', concrete: 'Bell / chime', synth: 'Synth beeps' },
+  { id: 'tonal', name: 'Tonal', concrete: 'Marimba', synth: '8-bit synth beeps' },
   { id: 'living', name: 'Living', concrete: 'Heartbeat / breath', synth: 'Synth pulse / glide' },
   { id: 'vessel', name: 'Vessel', concrete: 'Water / bubbles', synth: 'Synth bubbles' },
-  { id: 'insects', name: 'Insects', concrete: 'Cricket chirps', synth: 'Synth buzz' },
+  { id: 'insects', name: 'Insects', concrete: 'Cricket chirps', synth: 'Synth plucks' },
 ];
 
 export const VERSIONS = ['concrete', 'synth'];

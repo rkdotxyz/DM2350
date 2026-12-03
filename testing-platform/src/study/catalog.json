@@ -1,0 +1,802 @@
+[
+ {
+  "id": 1,
+  "owner": "Jose",
+  "family": "tonal",
+  "version": "concrete",
+  "mapping": "normal",
+  "state": "high",
+  "idea": "Rising 3-note chime (bell or glockenspiel)",
+  "file": "normal/tonal/concrete/high.mp3"
+ },
+ {
+  "id": 2,
+  "owner": "Jose",
+  "family": "tonal",
+  "version": "concrete",
+  "mapping": "normal",
+  "state": "charging",
+  "idea": "One sustained chime, flat pitch",
+  "file": "normal/tonal/concrete/charging.mp3"
+ },
+ {
+  "id": 3,
+  "owner": "Jose",
+  "family": "tonal",
+  "version": "concrete",
+  "mapping": "normal",
+  "state": "draining",
+  "idea": "Fast repeated chime pulses",
+  "file": "normal/tonal/concrete/draining.mp3"
+ },
+ {
+  "id": 4,
+  "owner": "Jose",
+  "family": "tonal",
+  "version": "concrete",
+  "mapping": "normal",
+  "state": "low",
+  "idea": "Falling 3-note chime",
+  "file": "normal/tonal/concrete/low.mp3"
+ },
+ {
+  "id": 5,
+  "owner": "Jose",
+  "family": "tonal",
+  "version": "concrete",
+  "mapping": "normal",
+  "state": "out",
+  "idea": "Falling chime ending on a long low note",
+  "file": "normal/tonal/concrete/out.mp3"
+ },
+ {
+  "id": 6,
+  "owner": "Jose",
+  "family": "tonal",
+  "version": "concrete",
+  "mapping": "inverted",
+  "state": "high",
+  "idea": "Pitch-mirrored version of #1",
+  "file": "inverted/tonal/concrete/high.mp3"
+ },
+ {
+  "id": 7,
+  "owner": "Jose",
+  "family": "tonal",
+  "version": "concrete",
+  "mapping": "inverted",
+  "state": "charging",
+  "idea": "Pitch-mirrored version of #2",
+  "file": "inverted/tonal/concrete/charging.mp3"
+ },
+ {
+  "id": 8,
+  "owner": "Jose",
+  "family": "tonal",
+  "version": "concrete",
+  "mapping": "inverted",
+  "state": "draining",
+  "idea": "Pitch-mirrored version of #3",
+  "file": "inverted/tonal/concrete/draining.mp3"
+ },
+ {
+  "id": 9,
+  "owner": "Jose",
+  "family": "tonal",
+  "version": "concrete",
+  "mapping": "inverted",
+  "state": "low",
+  "idea": "Pitch-mirrored version of #4",
+  "file": "inverted/tonal/concrete/low.mp3"
+ },
+ {
+  "id": 10,
+  "owner": "Jose",
+  "family": "tonal",
+  "version": "concrete",
+  "mapping": "inverted",
+  "state": "out",
+  "idea": "Pitch-mirrored version of #5",
+  "file": "inverted/tonal/concrete/out.mp3"
+ },
+ {
+  "id": 11,
+  "owner": "Jose",
+  "family": "tonal",
+  "version": "synth",
+  "mapping": "normal",
+  "state": "high",
+  "idea": "Rising 3-note synth beep",
+  "file": "normal/tonal/synth/high.mp3"
+ },
+ {
+  "id": 12,
+  "owner": "Jose",
+  "family": "tonal",
+  "version": "synth",
+  "mapping": "normal",
+  "state": "charging",
+  "idea": "One sustained synth tone, flat pitch",
+  "file": "normal/tonal/synth/charging.mp3"
+ },
+ {
+  "id": 13,
+  "owner": "Jose",
+  "family": "tonal",
+  "version": "synth",
+  "mapping": "normal",
+  "state": "draining",
+  "idea": "Fast repeated synth beeps",
+  "file": "normal/tonal/synth/draining.mp3"
+ },
+ {
+  "id": 14,
+  "owner": "Jose",
+  "family": "tonal",
+  "version": "synth",
+  "mapping": "normal",
+  "state": "low",
+  "idea": "Falling 3-note synth beep",
+  "file": "normal/tonal/synth/low.mp3"
+ },
+ {
+  "id": 15,
+  "owner": "Jose",
+  "family": "tonal",
+  "version": "synth",
+  "mapping": "normal",
+  "state": "out",
+  "idea": "Falling beeps ending on a long low tone",
+  "file": "normal/tonal/synth/out.mp3"
+ },
+ {
+  "id": 16,
+  "owner": "Jose",
+  "family": "tonal",
+  "version": "synth",
+  "mapping": "inverted",
+  "state": "high",
+  "idea": "Pitch-mirrored version of #11",
+  "file": "inverted/tonal/synth/high.mp3"
+ },
+ {
+  "id": 17,
+  "owner": "Jose",
+  "family": "tonal",
+  "version": "synth",
+  "mapping": "inverted",
+  "state": "charging",
+  "idea": "Pitch-mirrored version of #12",
+  "file": "inverted/tonal/synth/charging.mp3"
+ },
+ {
+  "id": 18,
+  "owner": "Jose",
+  "family": "tonal",
+  "version": "synth",
+  "mapping": "inverted",
+  "state": "draining",
+  "idea": "Pitch-mirrored version of #13",
+  "file": "inverted/tonal/synth/draining.mp3"
+ },
+ {
+  "id": 19,
+  "owner": "Jose",
+  "family": "tonal",
+  "version": "synth",
+  "mapping": "inverted",
+  "state": "low",
+  "idea": "Pitch-mirrored version of #14",
+  "file": "inverted/tonal/synth/low.mp3"
+ },
+ {
+  "id": 20,
+  "owner": "Jose",
+  "family": "tonal",
+  "version": "synth",
+  "mapping": "inverted",
+  "state": "out",
+  "idea": "Pitch-mirrored version of #15",
+  "file": "inverted/tonal/synth/out.mp3"
+ },
+ {
+  "id": 21,
+  "owner": "Jean",
+  "family": "living",
+  "version": "concrete",
+  "mapping": "normal",
+  "state": "high",
+  "idea": "Calm, steady heartbeat or deep breath in",
+  "file": null
+ },
+ {
+  "id": 22,
+  "owner": "Jean",
+  "family": "living",
+  "version": "concrete",
+  "mapping": "normal",
+  "state": "charging",
+  "idea": "One calm, slow breath",
+  "file": null
+ },
+ {
+  "id": 23,
+  "owner": "Jean",
+  "family": "living",
+  "version": "concrete",
+  "mapping": "normal",
+  "state": "draining",
+  "idea": "Racing heartbeat",
+  "file": null
+ },
+ {
+  "id": 24,
+  "owner": "Jean",
+  "family": "living",
+  "version": "concrete",
+  "mapping": "normal",
+  "state": "low",
+  "idea": "Slow, weak heartbeat",
+  "file": null
+ },
+ {
+  "id": 25,
+  "owner": "Jean",
+  "family": "living",
+  "version": "concrete",
+  "mapping": "normal",
+  "state": "out",
+  "idea": "Heartbeat slows and stops, or long exhale fading out",
+  "file": null
+ },
+ {
+  "id": 26,
+  "owner": "Jean",
+  "family": "living",
+  "version": "concrete",
+  "mapping": "inverted",
+  "state": "high",
+  "idea": "Pitch-mirrored version of #21",
+  "file": null
+ },
+ {
+  "id": 27,
+  "owner": "Jean",
+  "family": "living",
+  "version": "concrete",
+  "mapping": "inverted",
+  "state": "charging",
+  "idea": "Pitch-mirrored version of #22",
+  "file": null
+ },
+ {
+  "id": 28,
+  "owner": "Jean",
+  "family": "living",
+  "version": "concrete",
+  "mapping": "inverted",
+  "state": "draining",
+  "idea": "Pitch-mirrored version of #23",
+  "file": null
+ },
+ {
+  "id": 29,
+  "owner": "Jean",
+  "family": "living",
+  "version": "concrete",
+  "mapping": "inverted",
+  "state": "low",
+  "idea": "Pitch-mirrored version of #24",
+  "file": null
+ },
+ {
+  "id": 30,
+  "owner": "Jean",
+  "family": "living",
+  "version": "concrete",
+  "mapping": "inverted",
+  "state": "out",
+  "idea": "Pitch-mirrored version of #25",
+  "file": null
+ },
+ {
+  "id": 31,
+  "owner": "Jean",
+  "family": "living",
+  "version": "synth",
+  "mapping": "normal",
+  "state": "high",
+  "idea": "Steady synth pulse, rising",
+  "file": null
+ },
+ {
+  "id": 32,
+  "owner": "Jean",
+  "family": "living",
+  "version": "synth",
+  "mapping": "normal",
+  "state": "charging",
+  "idea": "Slow, soft synth pulse",
+  "file": null
+ },
+ {
+  "id": 33,
+  "owner": "Jean",
+  "family": "living",
+  "version": "synth",
+  "mapping": "normal",
+  "state": "draining",
+  "idea": "Fast synth pulse",
+  "file": null
+ },
+ {
+  "id": 34,
+  "owner": "Jean",
+  "family": "living",
+  "version": "synth",
+  "mapping": "normal",
+  "state": "low",
+  "idea": "Slow synth pulse, lower",
+  "file": null
+ },
+ {
+  "id": 35,
+  "owner": "Jean",
+  "family": "living",
+  "version": "synth",
+  "mapping": "normal",
+  "state": "out",
+  "idea": "Pulse slows into a falling glide and fades out",
+  "file": null
+ },
+ {
+  "id": 36,
+  "owner": "Jean",
+  "family": "living",
+  "version": "synth",
+  "mapping": "inverted",
+  "state": "high",
+  "idea": "Pitch-mirrored version of #31",
+  "file": null
+ },
+ {
+  "id": 37,
+  "owner": "Jean",
+  "family": "living",
+  "version": "synth",
+  "mapping": "inverted",
+  "state": "charging",
+  "idea": "Pitch-mirrored version of #32",
+  "file": null
+ },
+ {
+  "id": 38,
+  "owner": "Jean",
+  "family": "living",
+  "version": "synth",
+  "mapping": "inverted",
+  "state": "draining",
+  "idea": "Pitch-mirrored version of #33",
+  "file": null
+ },
+ {
+  "id": 39,
+  "owner": "Jean",
+  "family": "living",
+  "version": "synth",
+  "mapping": "inverted",
+  "state": "low",
+  "idea": "Pitch-mirrored version of #34",
+  "file": null
+ },
+ {
+  "id": 40,
+  "owner": "Jean",
+  "family": "living",
+  "version": "synth",
+  "mapping": "inverted",
+  "state": "out",
+  "idea": "Pitch-mirrored version of #35",
+  "file": null
+ },
+ {
+  "id": 41,
+  "owner": "Junge",
+  "family": "vessel",
+  "version": "concrete",
+  "mapping": "normal",
+  "state": "high",
+  "idea": "Bottle filling up to the top (rising pitch)",
+  "file": "normal/vessel/concrete/high.mp3"
+ },
+ {
+  "id": 42,
+  "owner": "Junge",
+  "family": "vessel",
+  "version": "concrete",
+  "mapping": "normal",
+  "state": "charging",
+  "idea": "Gentle bubbling or pouring",
+  "file": "normal/vessel/concrete/charging.mp3"
+ },
+ {
+  "id": 43,
+  "owner": "Junge",
+  "family": "vessel",
+  "version": "concrete",
+  "mapping": "normal",
+  "state": "draining",
+  "idea": "Liquid gushing out fast (quick glugs)",
+  "file": "normal/vessel/concrete/draining.mp3"
+ },
+ {
+  "id": 44,
+  "owner": "Junge",
+  "family": "vessel",
+  "version": "concrete",
+  "mapping": "normal",
+  "state": "low",
+  "idea": "A few last drips, low",
+  "file": "normal/vessel/concrete/low.mp3"
+ },
+ {
+  "id": 45,
+  "owner": "Junge",
+  "family": "vessel",
+  "version": "concrete",
+  "mapping": "normal",
+  "state": "out",
+  "idea": "Last gurgle as the container empties",
+  "file": "normal/vessel/concrete/out.mp3"
+ },
+ {
+  "id": 46,
+  "owner": "Junge",
+  "family": "vessel",
+  "version": "concrete",
+  "mapping": "inverted",
+  "state": "high",
+  "idea": "Pitch-mirrored version of #41",
+  "file": "inverted/vessel/concrete/high.mp3"
+ },
+ {
+  "id": 47,
+  "owner": "Junge",
+  "family": "vessel",
+  "version": "concrete",
+  "mapping": "inverted",
+  "state": "charging",
+  "idea": "Pitch-mirrored version of #42",
+  "file": "inverted/vessel/concrete/charging.mp3"
+ },
+ {
+  "id": 48,
+  "owner": "Junge",
+  "family": "vessel",
+  "version": "concrete",
+  "mapping": "inverted",
+  "state": "draining",
+  "idea": "Pitch-mirrored version of #43",
+  "file": "inverted/vessel/concrete/draining.mp3"
+ },
+ {
+  "id": 49,
+  "owner": "Junge",
+  "family": "vessel",
+  "version": "concrete",
+  "mapping": "inverted",
+  "state": "low",
+  "idea": "Pitch-mirrored version of #44",
+  "file": "inverted/vessel/concrete/low.mp3"
+ },
+ {
+  "id": 50,
+  "owner": "Junge",
+  "family": "vessel",
+  "version": "concrete",
+  "mapping": "inverted",
+  "state": "out",
+  "idea": "Pitch-mirrored version of #45",
+  "file": "inverted/vessel/concrete/out.mp3"
+ },
+ {
+  "id": 51,
+  "owner": "Junge",
+  "family": "vessel",
+  "version": "synth",
+  "mapping": "normal",
+  "state": "high",
+  "idea": "Synth bubbles rising in pitch",
+  "file": "normal/vessel/synth/high.mp3"
+ },
+ {
+  "id": 52,
+  "owner": "Junge",
+  "family": "vessel",
+  "version": "synth",
+  "mapping": "normal",
+  "state": "charging",
+  "idea": "Soft, steady synth bubbles",
+  "file": "normal/vessel/synth/charging.mp3"
+ },
+ {
+  "id": 53,
+  "owner": "Junge",
+  "family": "vessel",
+  "version": "synth",
+  "mapping": "normal",
+  "state": "draining",
+  "idea": "Fast synth bubbles, falling",
+  "file": "normal/vessel/synth/draining.mp3"
+ },
+ {
+  "id": 54,
+  "owner": "Junge",
+  "family": "vessel",
+  "version": "synth",
+  "mapping": "normal",
+  "state": "low",
+  "idea": "Sparse synth drips, low",
+  "file": "normal/vessel/synth/low.mp3"
+ },
+ {
+  "id": 55,
+  "owner": "Junge",
+  "family": "vessel",
+  "version": "synth",
+  "mapping": "normal",
+  "state": "out",
+  "idea": "Final synth gurgle, falling into silence",
+  "file": "normal/vessel/synth/out.mp3"
+ },
+ {
+  "id": 56,
+  "owner": "Junge",
+  "family": "vessel",
+  "version": "synth",
+  "mapping": "inverted",
+  "state": "high",
+  "idea": "Pitch-mirrored version of #51",
+  "file": "inverted/vessel/synth/high.mp3"
+ },
+ {
+  "id": 57,
+  "owner": "Junge",
+  "family": "vessel",
+  "version": "synth",
+  "mapping": "inverted",
+  "state": "charging",
+  "idea": "Pitch-mirrored version of #52",
+  "file": "inverted/vessel/synth/charging.mp3"
+ },
+ {
+  "id": 58,
+  "owner": "Junge",
+  "family": "vessel",
+  "version": "synth",
+  "mapping": "inverted",
+  "state": "draining",
+  "idea": "Pitch-mirrored version of #53",
+  "file": "inverted/vessel/synth/draining.mp3"
+ },
+ {
+  "id": 59,
+  "owner": "Junge",
+  "family": "vessel",
+  "version": "synth",
+  "mapping": "inverted",
+  "state": "low",
+  "idea": "Pitch-mirrored version of #54",
+  "file": "inverted/vessel/synth/low.mp3"
+ },
+ {
+  "id": 60,
+  "owner": "Junge",
+  "family": "vessel",
+  "version": "synth",
+  "mapping": "inverted",
+  "state": "out",
+  "idea": "Pitch-mirrored version of #55",
+  "file": "inverted/vessel/synth/out.mp3"
+ },
+ {
+  "id": 61,
+  "owner": "RK",
+  "family": "insects",
+  "version": "concrete",
+  "mapping": "normal",
+  "state": "high",
+  "idea": "Two bright cricket chirps, the second one higher",
+  "file": "normal/insects/concrete/high.m4a"
+ },
+ {
+  "id": 62,
+  "owner": "RK",
+  "family": "insects",
+  "version": "concrete",
+  "mapping": "normal",
+  "state": "charging",
+  "idea": "Five cricket chirps climbing step by step, getting louder",
+  "file": "normal/insects/concrete/charging.m4a"
+ },
+ {
+  "id": 63,
+  "owner": "RK",
+  "family": "insects",
+  "version": "concrete",
+  "mapping": "normal",
+  "state": "draining",
+  "idea": "Cricket trill that speeds up and steps down in pitch",
+  "file": "normal/insects/concrete/draining.m4a"
+ },
+ {
+  "id": 64,
+  "owner": "RK",
+  "family": "insects",
+  "version": "concrete",
+  "mapping": "normal",
+  "state": "low",
+  "idea": "Two slow, low cricket chirps far apart, the second quieter",
+  "file": "normal/insects/concrete/low.m4a"
+ },
+ {
+  "id": 65,
+  "owner": "RK",
+  "family": "insects",
+  "version": "concrete",
+  "mapping": "normal",
+  "state": "out",
+  "idea": "Single cricket pulses spreading out, falling and fading to silence",
+  "file": "normal/insects/concrete/out.m4a"
+ },
+ {
+  "id": 66,
+  "owner": "RK",
+  "family": "insects",
+  "version": "concrete",
+  "mapping": "inverted",
+  "state": "high",
+  "idea": "Pitch-mirrored #61: two chirps, the second one lower",
+  "file": "inverted/insects/concrete/high.m4a"
+ },
+ {
+  "id": 67,
+  "owner": "RK",
+  "family": "insects",
+  "version": "concrete",
+  "mapping": "inverted",
+  "state": "charging",
+  "idea": "Pitch-mirrored #62: chirps stepping down in pitch while getting louder",
+  "file": "inverted/insects/concrete/charging.m4a"
+ },
+ {
+  "id": 68,
+  "owner": "RK",
+  "family": "insects",
+  "version": "concrete",
+  "mapping": "inverted",
+  "state": "draining",
+  "idea": "Pitch-mirrored #63: speeding-up trill that steps up in pitch",
+  "file": "inverted/insects/concrete/draining.m4a"
+ },
+ {
+  "id": 69,
+  "owner": "RK",
+  "family": "insects",
+  "version": "concrete",
+  "mapping": "inverted",
+  "state": "low",
+  "idea": "Pitch-mirrored #64: two slow, high chirps far apart, the second quieter",
+  "file": "inverted/insects/concrete/low.m4a"
+ },
+ {
+  "id": 70,
+  "owner": "RK",
+  "family": "insects",
+  "version": "concrete",
+  "mapping": "inverted",
+  "state": "out",
+  "idea": "Pitch-mirrored #65: pulses spreading out and fading while rising in pitch",
+  "file": "inverted/insects/concrete/out.m4a"
+ },
+ {
+  "id": 71,
+  "owner": "RK",
+  "family": "insects",
+  "version": "synth",
+  "mapping": "normal",
+  "state": "high",
+  "idea": "Two soft plucked notes jumping up",
+  "file": "normal/insects/synth/high.m4a"
+ },
+ {
+  "id": 72,
+  "owner": "RK",
+  "family": "insects",
+  "version": "synth",
+  "mapping": "normal",
+  "state": "charging",
+  "idea": "Five soft plucked notes climbing, getting louder",
+  "file": "normal/insects/synth/charging.m4a"
+ },
+ {
+  "id": 73,
+  "owner": "RK",
+  "family": "insects",
+  "version": "synth",
+  "mapping": "normal",
+  "state": "draining",
+  "idea": "Run of short notes bunching closer together and falling",
+  "file": "normal/insects/synth/draining.m4a"
+ },
+ {
+  "id": 74,
+  "owner": "RK",
+  "family": "insects",
+  "version": "synth",
+  "mapping": "normal",
+  "state": "low",
+  "idea": "Two longer, low notes far apart, the second softer",
+  "file": "normal/insects/synth/low.m4a"
+ },
+ {
+  "id": 75,
+  "owner": "RK",
+  "family": "insects",
+  "version": "synth",
+  "mapping": "normal",
+  "state": "out",
+  "idea": "Short notes spreading out, falling and fading",
+  "file": "normal/insects/synth/out.m4a"
+ },
+ {
+  "id": 76,
+  "owner": "RK",
+  "family": "insects",
+  "version": "synth",
+  "mapping": "inverted",
+  "state": "high",
+  "idea": "Pitch-mirrored #71: two notes jumping down",
+  "file": "inverted/insects/synth/high.m4a"
+ },
+ {
+  "id": 77,
+  "owner": "RK",
+  "family": "insects",
+  "version": "synth",
+  "mapping": "inverted",
+  "state": "charging",
+  "idea": "Pitch-mirrored #72: five notes descending, getting louder",
+  "file": "inverted/insects/synth/charging.m4a"
+ },
+ {
+  "id": 78,
+  "owner": "RK",
+  "family": "insects",
+  "version": "synth",
+  "mapping": "inverted",
+  "state": "draining",
+  "idea": "Pitch-mirrored #73: run of short notes bunching closer and rising",
+  "file": "inverted/insects/synth/draining.m4a"
+ },
+ {
+  "id": 79,
+  "owner": "RK",
+  "family": "insects",
+  "version": "synth",
+  "mapping": "inverted",
+  "state": "low",
+  "idea": "Pitch-mirrored #74: two longer, high notes far apart, the second softer",
+  "file": "inverted/insects/synth/low.m4a"
+ },
+ {
+  "id": 80,
+  "owner": "RK",
+  "family": "insects",
+  "version": "synth",
+  "mapping": "inverted",
+  "state": "out",
+  "idea": "Pitch-mirrored #75: short notes spreading out, rising and fading",
+  "file": "inverted/insects/synth/out.m4a"
+ }
+]

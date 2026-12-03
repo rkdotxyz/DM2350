@@ -36,17 +36,35 @@ Participants only see "Family 1–4" (order heard), never the family names.
 
 ## Sounds
 
-Placeholders are generated in the browser from `src/audio/synth.js`. To use real recordings, put files in `public/sounds/` as
+The recordings come from the **sound families allocation** Google Sheet (one row per sound, with a Drive link).
+To pull new or changed sounds:
+
+```bash
+npm run sync-sounds
+```
+
+It downloads every linked file to
 
 ```
-public/sounds/<mapping>/<family>/<version>/<state>.wav   (or .mp3)
+public/sounds/<mapping>/<family>/<version>/<state>.<mp3|m4a|wav>
   mapping: normal | inverted
   family:  tonal | living | vessel | insects
   version: concrete | synth
   state:   high | charging | draining | low | out
 ```
 
-and list each path in `public/sounds/manifest.json`, e.g. `["normal/tonal/concrete/high.wav"]`. Listed files replace the placeholder; anything not listed still uses it. All sounds are loudness-matched automatically.
+and rewrites `public/sounds/manifest.json` (the files the test loads) and `src/study/catalog.json` (IDs and
+descriptions for the gallery). Rows without a link keep the placeholder generated in the browser by
+`src/audio/synth.js` (currently all 20 Living sounds). Everything is mixed to mono and loudness-matched when it loads.
+The sheet and the Drive files must be shared as "anyone with the link can view".
+
+### Sound gallery
+
+All 80 sounds on one page, in sheet order, for checking: **https://rkdotxyz.github.io/DM2350/sound-gallery/**
+(locally `/sound-gallery/`). It isn't linked from the test and is hidden from search engines.
+
+Credit: Insects (concrete) uses a field-cricket recording from the ESC-50 dataset (K. J. Piczak, 2015), clip
+5-216216-A, originally from Freesound, licence CC BY-NC 3.0.
 
 ## Code map
 
@@ -58,7 +76,8 @@ and list each path in `public/sounds/manifest.json`, e.g. `["normal/tonal/concre
 | `src/lib/api.js` | Backend calls: pitch-mapping counter and submitting results |
 | `apps-script/Code.gs` | The backend: Google Apps Script attached to the results Sheet ([setup](SETUP.md)) |
 | `src/audio/` | Placeholder synthesis, file loading, single-sound player |
-| `src/screens/` | One component per step |
+| `src/screens/` | One component per step, plus `Gallery.jsx` (researcher sound gallery) |
+| `scripts/sync-sounds.mjs` | Downloads the sounds listed in the allocation sheet |
 
 ## Backend and data
 
