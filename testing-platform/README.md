@@ -56,7 +56,7 @@ public/sounds/<mapping>/<family>/<version>/<state>.<mp3|m4a|wav>
 
 and rewrites `public/sounds/manifest.json` (the files the test loads) and `src/study/catalog.json` (IDs and
 descriptions for the gallery). Rows without a link keep the placeholder generated in the browser by
-`src/audio/synth.js` (currently all 20 Living sounds). Everything is mixed to mono and loudness-matched when it loads.
+`src/audio/synth.js` (all 80 have recordings as of 4 December 2026). Everything is mixed to mono and loudness-matched when it loads.
 The sheet and the Drive files must be shared as "anyone with the link can view".
 
 ### Sound gallery

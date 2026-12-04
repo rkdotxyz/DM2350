@@ -206,8 +206,8 @@
   "version": "concrete",
   "mapping": "normal",
   "state": "high",
-  "idea": "Calm, steady heartbeat or deep breath in",
-  "file": null
+  "idea": "4 calm heartbeats with monitor beeps, rising, ending high",
+  "file": "normal/living/concrete/high.mp3"
  },
  {
   "id": 22,
@@ -216,8 +216,8 @@
   "version": "concrete",
   "mapping": "normal",
   "state": "charging",
-  "idea": "One calm, slow breath",
-  "file": null
+  "idea": "2 steady heartbeats with monitor beeps, flat tone",
+  "file": "normal/living/concrete/charging.mp3"
  },
  {
   "id": 23,
@@ -226,8 +226,8 @@
   "version": "concrete",
   "mapping": "normal",
   "state": "draining",
-  "idea": "Racing heartbeat",
-  "file": null
+  "idea": "9 fast heartbeats with monitor beeps, drifting down",
+  "file": "normal/living/concrete/draining.mp3"
  },
  {
   "id": 24,
@@ -236,8 +236,8 @@
   "version": "concrete",
   "mapping": "normal",
   "state": "low",
-  "idea": "Slow, weak heartbeat",
-  "file": null
+  "idea": "3 slow, muffled heartbeats with softer beeps, low",
+  "file": "normal/living/concrete/low.mp3"
  },
  {
   "id": 25,
@@ -246,8 +246,8 @@
   "version": "concrete",
   "mapping": "normal",
   "state": "out",
-  "idea": "Heartbeat slows and stops, or long exhale fading out",
-  "file": null
+  "idea": "3 heartbeats that slow down, then a low flatline tone that fades out",
+  "file": "normal/living/concrete/out.mp3"
  },
  {
   "id": 26,
@@ -257,7 +257,7 @@
   "mapping": "inverted",
   "state": "high",
   "idea": "Pitch-mirrored version of #21",
-  "file": null
+  "file": "inverted/living/concrete/high.mp3"
  },
  {
   "id": 27,
@@ -267,7 +267,7 @@
   "mapping": "inverted",
   "state": "charging",
   "idea": "Pitch-mirrored version of #22",
-  "file": null
+  "file": "inverted/living/concrete/charging.mp3"
  },
  {
   "id": 28,
@@ -277,7 +277,7 @@
   "mapping": "inverted",
   "state": "draining",
   "idea": "Pitch-mirrored version of #23",
-  "file": null
+  "file": "inverted/living/concrete/draining.mp3"
  },
  {
   "id": 29,
@@ -287,7 +287,7 @@
   "mapping": "inverted",
   "state": "low",
   "idea": "Pitch-mirrored version of #24",
-  "file": null
+  "file": "inverted/living/concrete/low.mp3"
  },
  {
   "id": 30,
@@ -297,7 +297,7 @@
   "mapping": "inverted",
   "state": "out",
   "idea": "Pitch-mirrored version of #25",
-  "file": null
+  "file": "inverted/living/concrete/out.mp3"
  },
  {
   "id": 31,
@@ -306,8 +306,8 @@
   "version": "synth",
   "mapping": "normal",
   "state": "high",
-  "idea": "Steady synth pulse, rising",
-  "file": null
+  "idea": "4 calm heartbeats, rising, ending high",
+  "file": "normal/living/synth/high.mp3"
  },
  {
   "id": 32,
@@ -316,8 +316,8 @@
   "version": "synth",
   "mapping": "normal",
   "state": "charging",
-  "idea": "Slow, soft synth pulse",
-  "file": null
+  "idea": "One slow, breath-like flat tone",
+  "file": "normal/living/synth/charging.mp3"
  },
  {
   "id": 33,
@@ -326,8 +326,8 @@
   "version": "synth",
   "mapping": "normal",
   "state": "draining",
-  "idea": "Fast synth pulse",
-  "file": null
+  "idea": "9 fast heartbeats in the middle range, drifting down",
+  "file": "normal/living/synth/draining.mp3"
  },
  {
   "id": 34,
@@ -336,8 +336,8 @@
   "version": "synth",
   "mapping": "normal",
   "state": "low",
-  "idea": "Slow synth pulse, lower",
-  "file": null
+  "idea": "3 slow, softer heartbeats, low",
+  "file": "normal/living/synth/low.mp3"
  },
  {
   "id": 35,
@@ -346,8 +346,8 @@
   "version": "synth",
   "mapping": "normal",
   "state": "out",
-  "idea": "Pulse slows into a falling glide and fades out",
-  "file": null
+  "idea": "2 heartbeats that slow down, then a long falling glide that fades out",
+  "file": "normal/living/synth/out.mp3"
  },
  {
   "id": 36,
@@ -357,7 +357,7 @@
   "mapping": "inverted",
   "state": "high",
   "idea": "Pitch-mirrored version of #31",
-  "file": null
+  "file": "inverted/living/synth/high.mp3"
  },
  {
   "id": 37,
@@ -367,7 +367,7 @@
   "mapping": "inverted",
   "state": "charging",
   "idea": "Pitch-mirrored version of #32",
-  "file": null
+  "file": "inverted/living/synth/charging.mp3"
  },
  {
   "id": 38,
@@ -377,7 +377,7 @@
   "mapping": "inverted",
   "state": "draining",
   "idea": "Pitch-mirrored version of #33",
-  "file": null
+  "file": "inverted/living/synth/draining.mp3"
  },
  {
   "id": 39,
@@ -387,7 +387,7 @@
   "mapping": "inverted",
   "state": "low",
   "idea": "Pitch-mirrored version of #34",
-  "file": null
+  "file": "inverted/living/synth/low.mp3"
  },
  {
   "id": 40,
@@ -397,7 +397,7 @@
   "mapping": "inverted",
   "state": "out",
   "idea": "Pitch-mirrored version of #35",
-  "file": null
+  "file": "inverted/living/synth/out.mp3"
  },
  {
   "id": 41,
