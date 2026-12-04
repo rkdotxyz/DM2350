@@ -136,8 +136,8 @@ export default function Intro({ onBegin, resumable, onResume }) {
             <li><b>Who:</b> a student group in the KTH course DM2350. Contact: <a href="mailto:rkbehera@kth.se">rkbehera@kth.se</a>.</li>
             <li><b>What:</b> your answers, the background questions above, your device and browser type, and timings. We don’t ask for your name or email.</li>
             <li><b>Why:</b> to learn how people understand scooter sounds, for a course project. We use your data on the basis of your consent.</li>
-            <li><b>Who sees it:</b> only the four group members. Results are reported only as group totals, never per person.</li>
-            <li><b>How long:</b> everything is deleted by 31 December 2026.</li>
+            <li><b>Who sees it:</b> only the four group members (Jean, Jose, Junge and RK). Results are reported only as group totals, never per person.</li>
+            <li><b>How long:</b> everything is deleted by 12 January 2027.</li>
             <li><b>Your rights:</b> you can stop at any time without giving a reason. You can see, correct or delete your answers, or withdraw your consent, by emailing us with the reference code shown at the end.</li>
           </ul>
           <label className="consent">

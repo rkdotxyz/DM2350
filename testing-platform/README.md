@@ -94,13 +94,13 @@ results stay in the browser.
 - Every background question is optional: the lists have "Prefer not to say" and the country field can be left blank. Age is a range, and the country they mostly grew up in replaces nationality.
 - The hearing question is health data (special category); the form says answering it is consent to use it for this study.
 - The privacy notice on the intro screen names the contact (rkbehera@kth.se), purpose, legal basis (consent), access
-  (the 4 group members), the deletion date (**31 December 2026**) and their rights.
+  (the 4 group members: Jean, Jose, Junge and RK), the deletion date (**12 January 2027**) and their rights.
   If any of that changes, update the text in `src/screens/Intro.jsx` and `PRIVACY_NOTICE` in `src/lib/session.js`
   (stored per participant as `privacy_notice`).
 - No names or emails are collected; answers carry only the participant ID. A data request comes with the reference code
   from the thank-you screen; find it in the `reference_code` column of Sessions, then delete that session's rows in
   Sessions, Responses and Assignments.
-- By 31 December 2026, delete the Sheet's data and any exports or copies.
+- By 12 January 2027, delete the Sheet's data and any exports or copies.
 
 ## Hosting
 
