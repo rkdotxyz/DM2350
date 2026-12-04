@@ -18,8 +18,8 @@ export default function General({ session, update, onNext }) {
     <>
       <section className="card">
         <div className="card-head">
-          <div className="eyebrow">General questions</div>
-          <h1>Which sound family would you want on your scooter?</h1>
+          <div className="eyebrow">General Questions</div>
+          <h1>Which Sound Family Would You Want on Your Scooter?</h1>
           <p className="mut">One example from each family you heard. Order them from most to least preferred.</p>
         </div>
         <ol className="rank">

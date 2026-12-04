@@ -14,8 +14,8 @@ export default function SpeakerCheck({ session, update, onDone }) {
 
   return (
     <section className="card check-card">
-      <div className="eyebrow">Sound check</div>
-      <h1>Can you hear this?</h1>
+      <div className="eyebrow">Sound Check</div>
+      <h1>Can You Hear This?</h1>
       <p className="mut">Play the sound and set a comfortable volume. Keep the volume the same until the end of the test.</p>
       <div style={{ margin: '14px 0 4px' }}>
         <PlayButton playKey={KEY} onClick={onPlay} label="Play test sound" large />
@@ -23,7 +23,7 @@ export default function SpeakerCheck({ session, update, onDone }) {
       <span className="mut sm">{plays ? 'Play again as often as you like' : 'Tap to play'}</span>
       {hadTrouble && (
         <div className="tips">
-          <b>A few things to try</b>
+          <b>A Few Things to Try</b>
           <ul>
             <li>Turn up the volume and check your device isn’t muted.</li>
             <li>On a phone, turn off silent mode.</li>
@@ -33,11 +33,11 @@ export default function SpeakerCheck({ session, update, onDone }) {
       )}
       <div className="actions">
         <button type="button" className="btn" disabled={!plays} onClick={() => update((s) => { s.speakerCheck.hadTrouble = true; })}>
-          I can’t hear it
+          I Can’t Hear It
         </button>
         <button type="button" className="btn pri" disabled={!plays}
           onClick={() => { update((s) => { s.speakerCheck.heard = true; }); onDone(); }}>
-          Yes, I can hear it
+          Yes, I Can Hear It
         </button>
       </div>
     </section>

@@ -82,8 +82,8 @@ export default function FamilyBlock({ session, update, onNext }) {
   return (
     <>
       <div className="block-head">
-        <div className="eyebrow">Sound family {bi + 1} of {n}</div>
-        <h1>Match each sound to a battery state</h1>
+        <div className="eyebrow">Sound Family {bi + 1} of {n}</div>
+        <h1>Match Each Sound to a Battery State</h1>
         <p className="mut">
           Both sets belong to the same family and cover the same five states, in a different order. Play a sound, then pick
           what you think it means. Replay as often as you like.
@@ -123,7 +123,7 @@ export default function FamilyBlock({ session, update, onNext }) {
         ))}
         <NextButton complete={complete} onNext={onNext}
           message="Please match every sound and answer every question before continuing.">
-          {bi + 1 < n ? 'Next family' : 'Continue'}
+          {bi + 1 < n ? 'Next Family' : 'Continue'}
         </NextButton>
       </section>
     </>

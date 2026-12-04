@@ -15,9 +15,9 @@ function stepInfo(s) {
   if (!s) return { label: 'Welcome', at: 0 };
   const n = s.blocks.length, total = n + 4;
   switch (s.stage) {
-    case 'speaker': return { label: 'Sound check', at: 1, total };
+    case 'speaker': return { label: 'Sound Check', at: 1, total };
     case 'block': return { label: `Family ${s.blockIndex + 1} of ${n}`, at: 2 + s.blockIndex, total };
-    case 'general': return { label: 'General questions', at: n + 2, total };
+    case 'general': return { label: 'General Questions', at: n + 2, total };
     case 'feedback': return { label: 'Feedback', at: n + 3, total };
     default: return { label: 'Done', at: total, total };
   }
@@ -68,7 +68,7 @@ export default function App() {
     <>
       <header className="top">
         <div className="top-in">
-          <div className="brand"><span className="brand-mark"><Scooter size={18} weight="bold" /></span>Scooter sound test</div>
+          <div className="brand"><span className="brand-mark"><Scooter size={18} weight="bold" /></span>Scooter Sound Test</div>
           {step.total && (
             <div className="top-step"><b>{step.label}</b><span> · Step {Math.min(step.at, step.total)} of {step.total}</span></div>
           )}

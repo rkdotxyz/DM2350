@@ -52,7 +52,7 @@ export function sessionFields(s) {
     reference_code: refCode(s.sessionId),
     age_range: a.age || '',
     gender: a.gender === 'Self-describe' ? `Self-described: ${a.genderSelf.trim()}` : a.gender || '',
-    grew_up_in: a.grewUp || '',
+    grew_up_in: (a.grewUp || '').trim(),
     sound_work: a.soundWork || '',
     hearing_difficulty: a.hearing || '',
     privacy_notice: s.consent?.notice || '',

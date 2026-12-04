@@ -1,11 +1,11 @@
 /* Study design: battery states, sound families, versions and the shared pitch/rhythm score. */
 
 export const STATES = [
-  { id: 'high', name: 'High battery', screen: 'Battery high' },
-  { id: 'charging', name: 'Charging', screen: 'Charging' },
-  { id: 'draining', name: 'Draining fast', screen: 'Draining fast' },
-  { id: 'low', name: 'Low battery', screen: 'Battery low' },
-  { id: 'out', name: 'Out of battery', screen: 'Battery empty' },
+  { id: 'charging', name: 'Connected to Charge' },
+  { id: 'high', name: 'High Battery' },
+  { id: 'draining', name: 'Draining Fast' },
+  { id: 'low', name: 'Low Battery' },
+  { id: 'out', name: 'Out of Battery' },
 ];
 export const STATE_IDS = STATES.map((s) => s.id);
 export const stateById = (id) => STATES.find((s) => s.id === id);

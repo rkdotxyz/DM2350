@@ -32,18 +32,17 @@ export default function Gallery() {
     <>
       <header className="top g-top">
         <div className="top-in">
-          <div className="brand"><span className="brand-mark"><Scooter size={18} weight="bold" /></span>Sound gallery</div>
+          <div className="brand"><span className="brand-mark"><Scooter size={18} weight="bold" /></span>Sound Gallery</div>
           <div className="top-step"><b>{recorded} of {catalog.length}</b><span> recorded</span></div>
         </div>
       </header>
       <main className="gallery">
         <section className="card">
           <div className="card-head" style={{ marginBottom: 12 }}>
-            <div className="eyebrow">For researchers · not shown to participants</div>
-            <h1>All study sounds</h1>
+            <div className="eyebrow">For Researchers · Not Shown to Participants</div>
+            <h1>All Study Sounds</h1>
             <p className="mut">
               Every sound as participants hear it (mono, loudness-matched), in the order of the allocation sheet.
-              Grey cards have no recording yet and play a placeholder.
             </p>
           </div>
           <nav className="g-jump" aria-label="Families">

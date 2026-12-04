@@ -7,15 +7,15 @@ import { emptyAbout } from '../lib/session.js';
 const DEVICES = ['Laptop', 'Desktop', 'Phone', 'Tablet'];
 const LISTENING = ['Over-ear headphones', 'Earbuds / in-ear', 'Laptop or phone speaker', 'External speakers'];
 
-/* Background questions. All optional, each with "Prefer not to say" (GDPR data minimisation). */
+/* Background questions. All optional; each list has "Prefer not to say", the country field can be left blank (GDPR data minimisation). */
 const NOPE = 'Prefer not to say';
 const ABOUT = [
   { key: 'age', label: 'Age', options: ['18–24', '25–34', '35–44', '45–54', '55–64', '65 or older', NOPE] },
   { key: 'gender', label: 'Gender', options: ['Woman', 'Man', 'Non-binary', 'Self-describe', NOPE] },
-  { key: 'grewUp', label: 'Where you mostly grew up', options: ['Sweden', 'Another Nordic country', 'Elsewhere in Europe', 'Asia', 'Middle East', 'Africa', 'North America', 'Latin America', 'Oceania', NOPE] },
-  { key: 'music', label: 'Musical training', options: ['None', 'Under 2 years', '2–5 years', 'Over 5 years', NOPE] },
-  { key: 'soundWork', label: 'Work or study with sound or audio', options: ['Yes', 'No', NOPE] },
-  { key: 'scooterUse', label: 'How often you ride an e-scooter', options: ['Never', 'A few times', 'Monthly', 'Weekly or more', NOPE] },
+  { key: 'grewUp', label: 'Country You Mostly Grew Up In', text: true, placeholder: 'e.g. Sweden (leave blank if you’d rather not say)' },
+  { key: 'music', label: 'Musical Training', options: ['None', 'Under 2 years', '2–5 years', 'Over 5 years', NOPE] },
+  { key: 'soundWork', label: 'Work or Study with Sound or Audio', options: ['Yes', 'No', NOPE] },
+  { key: 'scooterUse', label: 'How Often You Ride an E-Scooter', options: ['Never', 'A few times', 'Monthly', 'Weekly or more', NOPE] },
 ];
 const HEARING = ['No', 'Yes', NOPE];
 
@@ -34,11 +34,11 @@ function Device() {
   return (
     <div className="device" aria-hidden="true">
       <div className="device-screen">
-        <div className="device-top"><span>Ride mode</span><span>12:40</span></div>
+        <div className="device-top"><span>Ride Mode</span><span>12:40</span></div>
         <div className="device-mid">
           <div className="device-spd">18<small>km/h</small></div>
         </div>
-        <div className="device-bot"><StateIcon state="low" size={22} /> Battery low</div>
+        <div className="device-bot"><StateIcon state="low" size={22} /> Low Battery</div>
       </div>
     </div>
   );
@@ -73,8 +73,8 @@ export default function Intro({ onBegin, resumable, onResume }) {
 
       <section className="card hero">
         <div className="stack">
-          <div className="eyebrow">KTH DM2350 · Listening study</div>
-          <h1>What is your scooter telling you?</h1>
+          <div className="eyebrow">KTH DM2350 · Listening Study</div>
+          <h1>What Is Your Scooter Telling You?</h1>
           <p className="mut">
             Imagine it’s daytime and you’re riding an e-scooter along a busy city street, with cars, cyclists and people
             crossing around you. Your eyes need to stay on the road, so instead of showing its battery on the screen, the
@@ -83,9 +83,9 @@ export default function Intro({ onBegin, resumable, onResume }) {
           </p>
           <p className="mut">There are no right or wrong answers.</p>
           <div className="meta">
-            <span className="pill"><Clock size={15} /> About 12 minutes</span>
-            <span className="pill"><Headphones size={15} /> Headphones recommended</span>
-            <span className="pill"><Lightning size={15} /> 40 short sounds</span>
+            <span className="pill"><Clock size={15} /> About 12 Minutes</span>
+            <span className="pill"><Headphones size={15} /> Headphones Recommended</span>
+            <span className="pill"><Lightning size={15} /> 40 Short Sounds</span>
           </div>
         </div>
         <Device />
@@ -93,7 +93,7 @@ export default function Intro({ onBegin, resumable, onResume }) {
 
       <section className="card">
         <div className="card-head">
-          <h2>The five battery states</h2>
+          <h2>The Five Battery States</h2>
           <p className="mut sm">Every sound you hear means one of these.</p>
         </div>
         <div className="legend">
@@ -103,32 +103,39 @@ export default function Intro({ onBegin, resumable, onResume }) {
 
       <form className="stack" style={{ gap: 18 }} onSubmit={begin}>
         <section className="card">
-          <div className="card-head"><h2>Before you start</h2></div>
+          <div className="card-head"><h2>Before You Start</h2></div>
           <div className="fields">
             <label className="fld">Participant ID
               <input type="text" value={pid} onChange={(e) => setPid(e.target.value)} placeholder="e.g. P07" autoComplete="off" />
             </label>
             <Select label="Device" value={device} options={DEVICES} onChange={setDevice} />
-            <Select label="Listening with" value={listening} options={LISTENING} onChange={setListening} />
+            <Select label="Listening With" value={listening} options={LISTENING} onChange={setListening} />
           </div>
         </section>
 
         <section className="card">
           <div className="card-head">
-            <h2>About you</h2>
+            <h2>About You</h2>
             <p className="mut sm">Optional. These help us see whether background changes how sounds are understood.</p>
           </div>
           <div className="fields two">
             {ABOUT.map((q) => (
               <div key={q.key} className="stack" style={{ gap: 8 }}>
-                <Select label={q.label} value={about[q.key]} options={q.options} onChange={set(q.key)} />
+                {q.text ? (
+                  <label className="fld">{q.label}
+                    <input type="text" value={about[q.key]} placeholder={q.placeholder} autoComplete="off" maxLength={80}
+                      onChange={(e) => set(q.key)(e.target.value)} />
+                  </label>
+                ) : (
+                  <Select label={q.label} value={about[q.key]} options={q.options} onChange={set(q.key)} />
+                )}
                 {q.key === 'gender' && about.gender === 'Self-describe' && (
                   <input className="fld-extra" type="text" aria-label="Gender, in your own words" placeholder="In your own words"
                     value={about.genderSelf} onChange={(e) => set('genderSelf')(e.target.value)} />
                 )}
               </div>
             ))}
-            <div className="span-all"><Select label="Known hearing difficulties (e.g. hearing loss, tinnitus)" value={about.hearing}
+            <div className="span-all"><Select label="Known Hearing Difficulties (e.g. Hearing Loss, Tinnitus)" value={about.hearing}
               options={HEARING} onChange={set('hearing')}
               hint="This counts as health information. If you answer, you agree that we use it for this study only." /></div>
           </div>
@@ -136,7 +143,7 @@ export default function Intro({ onBegin, resumable, onResume }) {
 
         <section className="card">
           <div className="card-head">
-            <h2><ShieldCheck size={22} style={{ verticalAlign: '-3px', marginRight: 6 }} />How we handle your data</h2>
+            <h2><ShieldCheck size={22} style={{ verticalAlign: '-3px', marginRight: 6 }} />How We Handle Your Data</h2>
           </div>
           <ul className="privacy">
             <li><b>Who:</b> a student group in the KTH course DM2350. Contact: <a href="mailto:rkbehera@kth.se">rkbehera@kth.se</a>.</li>

@@ -26,15 +26,15 @@ export default function Feedback({ session, update, onSubmit }) {
     <form className="stack" style={{ gap: 18 }} onSubmit={submit}>
       <section className="card">
         <div className="card-head">
-          <div className="eyebrow">Almost done</div>
-          <h1>Anything else you’d like to tell us?</h1>
+          <div className="eyebrow">Almost Done</div>
+          <h1>Anything Else You’d Like to Tell Us?</h1>
         </div>
         <div className="stack" style={{ gap: 16 }}>
-          <label className="fld">Suggestions or input
+          <label className="fld">Suggestions or Input
             <textarea value={feedback.suggestions} placeholder="What made a sound easy or hard to understand? Anything you’d change?"
               onChange={(e) => update((s) => { s.feedback.suggestions = e.target.value; })} />
           </label>
-          <label className="fld">Questions for us
+          <label className="fld">Questions for Us
             <textarea value={feedback.queries} placeholder="Anything about the study you’d like to ask"
               onChange={(e) => update((s) => { s.feedback.queries = e.target.value; })} />
           </label>
@@ -43,7 +43,7 @@ export default function Feedback({ session, update, onSubmit }) {
 
       <section className="card">
         <div className="card-head">
-          <h2>Contact details</h2>
+          <h2>Contact Details</h2>
           <p className="mut sm">Leave your details if you’re happy to be contacted about a follow-up or if you asked a question. They’re used only to contact you.</p>
         </div>
         <div className="q">
@@ -55,14 +55,14 @@ export default function Feedback({ session, update, onSubmit }) {
           <label className="fld">Name
             <input type="text" autoComplete="name" value={contact.name} onChange={(e) => update((s) => { s.contact.name = e.target.value; })} />
           </label>
-          <label className="fld">Email{contact.interview === 'Yes' ? '' : ' (optional)'}
+          <label className="fld">Email{contact.interview === 'Yes' ? '' : ' (Optional)'}
             <input type="email" autoComplete="email" value={contact.email} aria-invalid={!emailOk}
               onChange={(e) => update((s) => { s.contact.email = e.target.value; })} />
           </label>
         </div>
         <div className="actions next">
           <button className="btn pri" type="submit" disabled={sending}>
-            {sending ? 'Sending…' : 'Submit answers'} <PaperPlaneRight size={16} weight="bold" />
+            {sending ? 'Sending…' : 'Submit Answers'} <PaperPlaneRight size={16} weight="bold" />
           </button>
           {status && <span className="warn-msg" role="alert">{status}</span>}
         </div>

@@ -14,7 +14,7 @@ Send participants a link. Add `?pid=P07` to pre-fill their participant ID.
 
 ## Flow
 
-1. **Intro**: participant ID, device, listening with; optional background questions (age range, gender, where they grew up,
+1. **Intro**: participant ID, device, listening with; optional background questions (age range, gender, the country they mostly grew up in,
    musical training, sound/audio work, e-scooter use, hearing difficulties); privacy notice; 18+ and consent tick boxes
 2. **Speaker check**: play a sound, confirm "I can hear it" (or get troubleshooting tips)
 3. **4 sound families**: each shows Set A and Set B side by side; match each sound to a battery state, then preference + 1–7 ratings
@@ -91,7 +91,7 @@ results stay in the browser.
 
 ## Personal data (GDPR)
 
-- Every background question is optional and has "Prefer not to say". Age is a range, and region of upbringing replaces nationality.
+- Every background question is optional: the lists have "Prefer not to say" and the country field can be left blank. Age is a range, and the country they mostly grew up in replaces nationality.
 - The hearing question is health data (special category); the form says answering it is consent to use it for this study.
 - The privacy notice on the intro screen names the contact (rkbehera@kth.se), purpose, legal basis (consent), access
   (the 4 group members), storage (Google Sheets), the deletion date (**31 December 2026**), rights, and IMY.
