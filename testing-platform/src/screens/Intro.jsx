@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Clock, Headphones, Lightning, ShieldCheck } from '@phosphor-icons/react';
 import StateIcon from '../components/StateIcon.jsx';
+import RideAnimation from '../components/RideAnimation.jsx';
 import { STATES } from '../study/design.js';
 import { emptyAbout } from '../lib/session.js';
 
@@ -28,21 +29,6 @@ const Select = ({ label, value, options, onChange, hint }) => (
     {hint && <span className="fld-hint">{hint}</span>}
   </label>
 );
-
-/* The scooter's handlebar display, the thing sound replaces. */
-function Device() {
-  return (
-    <div className="device" aria-hidden="true">
-      <div className="device-screen">
-        <div className="device-top"><span>Ride Mode</span><span>12:40</span></div>
-        <div className="device-mid">
-          <div className="device-spd">18<small>km/h</small></div>
-        </div>
-        <div className="device-bot"><StateIcon state="low" size={22} /> Low Battery</div>
-      </div>
-    </div>
-  );
-}
 
 export default function Intro({ onBegin, resumable, onResume }) {
   /* A link like ?pid=P07 pre-fills the participant ID. */
@@ -88,7 +74,7 @@ export default function Intro({ onBegin, resumable, onResume }) {
             <span className="pill"><Lightning size={15} /> 40 Short Sounds</span>
           </div>
         </div>
-        <Device />
+        <RideAnimation />
       </section>
 
       <section className="card">
