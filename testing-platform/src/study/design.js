@@ -1,7 +1,7 @@
 /* Study design: battery states, sound families, versions and the shared pitch/rhythm score. */
 
 export const STATES = [
-  { id: 'charging', name: 'Connected to Charge' },
+  { id: 'charging', name: 'Charger Connected' },
   { id: 'high', name: 'High Battery' },
   { id: 'draining', name: 'Draining Fast' },
   { id: 'low', name: 'Low Battery' },
@@ -30,6 +30,19 @@ export const SCORE = {
   out: [{ t: 0, f: 440, f2: 110, d: 1.3 }],
 };
 
-/* Inverted mapping (RQ3): every pitch mirrored around 330 Hz; rhythm and timbre unchanged. */
+/* Inverted mapping (RQ3): every pitch mirrored around 330 Hz; rhythm and timbre unchanged.
+
+   Every participant hears two families normal and two inverted. These are the six ways to pick the two
+   inverted families, listed in complementary pairs (0+1, 2+3, 4+5 together cover each family once). The
+   backend hands them out in this order, so after every two finished participants each family has exactly
+   one normal and one inverted response, and after six every combination has been used once.
+   Keep this list identical to PATTERNS in apps-script/Code.gs. */
+export const INVERSION_PATTERNS = [
+  ['tonal', 'living'], ['vessel', 'insects'],
+  ['tonal', 'vessel'], ['living', 'insects'],
+  ['tonal', 'insects'], ['living', 'vessel'],
+];
+export const patternKey = (fams) => fams.join('+');
+export const patternFromKey = (key) => INVERSION_PATTERNS.find((p) => patternKey(p) === key) || null;
 export const REF_HZ = 330;
 export const mirror = (f) => (REF_HZ * REF_HZ) / f;

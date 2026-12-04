@@ -2,6 +2,7 @@ import { ArrowUp, ArrowDown } from '@phosphor-icons/react';
 import { PlayButton, NextButton } from '../components/ui.jsx';
 import { toggle } from '../audio/player.js';
 import { getSound } from '../audio/sounds.js';
+import { mappingOf } from '../lib/session.js';
 
 export default function General({ session, update, onNext }) {
   const n = session.blocks.length;
@@ -10,7 +11,7 @@ export default function General({ session, update, onNext }) {
   const example = (fam) => {
     const B = session.blocks.find((b) => b.family === fam);
     const version = B.prefer === 'A' || B.prefer === 'B' ? B.sets['AB'.indexOf(B.prefer)].version : B.sets[0].version;
-    return () => getSound('low', fam, version, session.mapping);
+    return () => getSound('low', fam, version, mappingOf(session, B));
   };
   const move = (i, d) => update((s) => { const r = s.ranking; [r[i], r[i + d]] = [r[i + d], r[i]]; });
 

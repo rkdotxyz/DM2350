@@ -50,7 +50,7 @@ export function Scale({ name, value, onChange, label, ends }) {
   return (
     <div className="scale-wrap">
       <div className="scale" role="radiogroup" aria-label={label}>
-        {[1, 2, 3, 4, 5, 6, 7].map((v) => (
+        {[1, 2, 3, 4, 5].map((v) => (
           <label key={v}>
             <input type="radio" name={name} value={v} checked={value === v} onChange={() => onChange(v)} />
             <span>{v}</span>

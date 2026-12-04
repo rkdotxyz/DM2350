@@ -12,7 +12,7 @@ const NOPE = 'Prefer not to say';
 const ABOUT = [
   { key: 'age', label: 'Age', options: ['18–24', '25–34', '35–44', '45–54', '55–64', '65 or older', NOPE] },
   { key: 'gender', label: 'Gender', options: ['Woman', 'Man', 'Non-binary', 'Self-describe', NOPE] },
-  { key: 'grewUp', label: 'Country You Mostly Grew Up In', text: true, placeholder: 'e.g. Sweden (leave blank if you’d rather not say)' },
+  { key: 'grewUp', label: 'Country You Mostly Grew Up In', text: true, placeholder: 'e.g. Sweden', hint: 'Leave blank if you’d rather not say.' },
   { key: 'music', label: 'Musical Training', options: ['None', 'Under 2 years', '2–5 years', 'Over 5 years', NOPE] },
   { key: 'soundWork', label: 'Work or Study with Sound or Audio', options: ['Yes', 'No', NOPE] },
   { key: 'scooterUse', label: 'How Often You Ride an E-Scooter', options: ['Never', 'A few times', 'Monthly', 'Weekly or more', NOPE] },
@@ -125,6 +125,7 @@ export default function Intro({ onBegin, resumable, onResume }) {
                   <label className="fld">{q.label}
                     <input type="text" value={about[q.key]} placeholder={q.placeholder} autoComplete="off" maxLength={80}
                       onChange={(e) => set(q.key)(e.target.value)} />
+                    {q.hint && <span className="fld-hint">{q.hint}</span>}
                   </label>
                 ) : (
                   <Select label={q.label} value={about[q.key]} options={q.options} onChange={set(q.key)} />
@@ -147,11 +148,11 @@ export default function Intro({ onBegin, resumable, onResume }) {
           </div>
           <ul className="privacy">
             <li><b>Who:</b> a student group in the KTH course DM2350. Contact: <a href="mailto:rkbehera@kth.se">rkbehera@kth.se</a>.</li>
-            <li><b>What:</b> your answers, the background questions above, your device and browser type, and timings. No name or email unless you choose to leave them at the end.</li>
+            <li><b>What:</b> your answers, the background questions above, your device and browser type, and timings. We don’t ask for your name or email.</li>
             <li><b>Why:</b> to learn how people understand scooter sounds, for a course project. We use your data on the basis of your consent.</li>
-            <li><b>Who sees it:</b> only the four group members. It is stored in Google Sheets, and results are reported only as group totals, never per person.</li>
+            <li><b>Who sees it:</b> only the four group members. Results are reported only as group totals, never per person.</li>
             <li><b>How long:</b> everything is deleted by 31 December 2026.</li>
-            <li><b>Your rights:</b> you can stop at any time without giving a reason. You can see, correct or delete your answers, or withdraw your consent, by emailing us with the reference code shown at the end. You can also complain to the Swedish data protection authority (IMY).</li>
+            <li><b>Your rights:</b> you can stop at any time without giving a reason. You can see, correct or delete your answers, or withdraw your consent, by emailing us with the reference code shown at the end.</li>
           </ul>
           <label className="consent">
             <input type="checkbox" checked={adult} onChange={(e) => setAdult(e.target.checked)} />

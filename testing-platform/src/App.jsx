@@ -7,7 +7,7 @@ import General from './screens/General.jsx';
 import Feedback from './screens/Feedback.jsx';
 import ThankYou from './screens/ThankYou.jsx';
 import { createSession, loadSaved, saveProgress, uid, refCode } from './lib/session.js';
-import { submitSession, assignMapping, flushPending } from './lib/api.js';
+import { submitSession, assignInversion, flushPending } from './lib/api.js';
 import { stop } from './audio/player.js';
 
 /* Stages: intro → speaker → block (×4) → general → feedback → done */
@@ -40,8 +40,8 @@ export default function App() {
   if (!session) {
     view = <Intro resumable={!!saved} onResume={() => setSession(saved)} onBegin={async (info) => {
       const sessionId = uid();
-      const { mapping, source } = await assignMapping(sessionId, info.participantId.trim());
-      setSession(createSession({ ...info, sessionId, mapping, mappingSource: source }));
+      const { inverted, source } = await assignInversion(sessionId, info.participantId.trim());
+      setSession(createSession({ ...info, sessionId, inverted, assignmentSource: source }));
     }} />;
   } else if (session.stage === 'speaker') {
     view = <SpeakerCheck session={session} update={update} onDone={() => go('block')} />;

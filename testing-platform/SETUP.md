@@ -1,7 +1,7 @@
 # Backend setup (Google Sheets + Apps Script)
 
 The test saves results to the **DM2350 Testing Database** Google Sheet through a small Apps Script attached to it.
-The Sheet's tabs are already set up: Overview, Sessions, Responses, Contacts, Assignments.
+The Sheet's tabs are already set up: Overview, Sessions, Responses, Assignments.
 
 ## One-time setup (sheet owner, about 5 minutes)
 
@@ -29,18 +29,29 @@ The app sends extra Sessions values by column name (`sessionFields` in `src/lib/
 of them whose column exists in the Sessions tab, so a new question needs only a new column with the matching header,
 not a script change.
 
-## How the pitch-mapping counter works
+## How the inversion counter works
 
-When someone clicks **Begin**, the app asks the script for a mapping. The script picks whichever of normal / inverted
-has fewer participants. Finished participants always count; people who started in the last 60 minutes and haven't
-finished count too, so two people opening the link at the same time get different mappings. On a tie it gives the
-opposite of the last assignment, so participants go normal, inverted, normal, inverted…
+Every participant hears two of the four families with normal pitch and two inverted. There are six ways to pick the
+two inverted families. When someone clicks **Begin**, the app asks the script which pair they get, and the script
+hands out the least-used pair, in this order:
 
-Someone who gives up stops counting after 60 minutes. If the script can't be reached, the app picks at random and
-marks the session `mapping_source = fallback` in the Sessions tab.
+| # | Inverted | # | Inverted |
+|---|---|---|---|
+| 1 | Tonal + Living | 2 | Vessel + Insects |
+| 3 | Tonal + Vessel | 4 | Living + Insects |
+| 5 | Tonal + Insects | 6 | Living + Vessel |
+
+Pairs 1+2, 3+4 and 5+6 complement each other, so after every two finished participants each family has one normal
+and one inverted response, and after six every combination has been used once. The Overview tab shows the running
+count per family.
+
+Finished participants always count; people who started in the last 60 minutes and haven't finished count too, so two
+people opening the link at the same time get different pairs. Someone who gives up stops counting after 60 minutes,
+and their pair goes to the next person. If the script can't be reached, the app picks a pair at random and marks the
+session `assignment_source = fallback` in the Sessions tab.
 
 ## Before sending the link to participants
 
-- Do a test run yourself, then delete your test rows from **Sessions, Responses, Contacts and Assignments**
-  (Assignments rows count towards the 50/50 split).
-- Share the Sheet only with the group: the Contacts tab holds names and emails.
+- Do a test run yourself, then delete your test rows from **Sessions, Responses and Assignments**
+  (Assignments rows decide which pair the next person gets).
+- Share the Sheet only with the group.

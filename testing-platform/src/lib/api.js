@@ -1,6 +1,7 @@
 /* Talks to the Google Apps Script backend (see apps-script/Code.gs).
    Without VITE_BACKEND_URL (local dev) everything stays in the browser. */
 import { toRows, sessionFields } from './results.js';
+import { INVERSION_PATTERNS, patternFromKey } from '../study/design.js';
 
 const URL = import.meta.env.VITE_BACKEND_URL || '';
 const KEY = import.meta.env.VITE_BACKEND_KEY || '';
@@ -31,18 +32,20 @@ async function post(body, timeoutMs = 20000) {
   }
 }
 
-/* Asks the backend which pitch mapping this participant gets, keeping normal/inverted at 50/50.
-   If the backend can't be reached, falls back to a coin flip so the participant isn't blocked. */
-export async function assignMapping(sessionId, participantId) {
+/* Asks the backend which two families this participant hears inverted (see INVERSION_PATTERNS).
+   If the backend can't be reached, picks a pattern at random so the participant isn't blocked. */
+export async function assignInversion(sessionId, participantId) {
   if (hasBackend) {
     try {
-      const { mapping } = await post({ action: 'assign', sessionId, participantId }, 10000);
-      if (mapping === 'normal' || mapping === 'inverted') return { mapping, source: 'counter' };
+      const { pattern } = await post({ action: 'assign', sessionId, participantId }, 10000);
+      const inverted = patternFromKey(pattern);
+      if (inverted) return { inverted, source: 'counter' };
     } catch (err) {
-      console.warn('[scooter-test] mapping counter unreachable, using random', err);
+      console.warn('[scooter-test] inversion counter unreachable, using random', err);
     }
   }
-  return { mapping: Math.random() < 0.5 ? 'normal' : 'inverted', source: hasBackend ? 'fallback' : 'local' };
+  const inverted = INVERSION_PATTERNS[Math.floor(Math.random() * INVERSION_PATTERNS.length)];
+  return { inverted, source: hasBackend ? 'fallback' : 'local' };
 }
 
 /* Sends a finished session. Always keeps a local copy; if sending fails the session is queued

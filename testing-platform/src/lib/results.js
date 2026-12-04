@@ -1,4 +1,4 @@
-import { refCode } from './session.js';
+import { refCode, mappingOf } from './session.js';
 /* "A"/"B" → that set's version; "none"/"same" pass through. */
 const versionOf = (B, choice) => (choice === 'A' || choice === 'B' ? B.sets['AB'.indexOf(choice)].version : choice || '');
 
@@ -12,7 +12,7 @@ export function toRows(s) {
         out.push({
           session_id: s.sessionId,
           participant_id: s.participantId,
-          mapping: s.mapping,
+          mapping: mappingOf(s, B),
           device: s.device,
           listening: s.listening,
           family_position: bi + 1,

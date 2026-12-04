@@ -4,7 +4,7 @@ import { PlayButton, Chips, Scale, NextButton } from '../components/ui.jsx';
 import { STATES } from '../study/design.js';
 import { toggle } from '../audio/player.js';
 import { getSound } from '../audio/sounds.js';
-import { emptyRow } from '../lib/session.js';
+import { emptyRow, mappingOf } from '../lib/session.js';
 
 export const RATINGS = [
   ['pleasant', 'How pleasant is each set?', ['Unpleasant', 'Pleasant']],
@@ -26,7 +26,7 @@ export default function FamilyBlock({ session, update, onNext }) {
 
   const onPlay = async (k, st) => {
     const X = B.sets[k];
-    const started = await toggle(key(k, st), () => getSound(st, B.family, X.version, session.mapping));
+    const started = await toggle(key(k, st), () => getSound(st, B.family, X.version, mappingOf(session, B)));
     if (!started) return;
     setActive(`${k}-${st}`);
     update((s) => {

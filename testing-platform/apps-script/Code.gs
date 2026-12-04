@@ -5,18 +5,19 @@
  * Deploy → New deployment → Web app (Execute as: Me, Who has access: Anyone).
  *
  * The app sends two kinds of POST request:
- *   { action: "assign", key, sessionId, participantId }  → { ok, mapping }
+ *   { action: "assign", key, sessionId, participantId }  → { ok, pattern }
  *   { action: "submit", key, session, rows, fields }      → { ok }
  *
  * `fields` holds extra Sessions columns by header name (background questions, reference code…).
  * Any of them whose column exists in the Sessions tab is written, so a new question only needs a
  * new column in the sheet, not a script change.
  *
- * Pitch mapping counter: each new participant gets whichever mapping (normal / inverted)
- * has fewer participants so far. Finished participants always count; someone who started
- * in the last PENDING_MINUTES and hasn't finished yet also counts, so two people opening
- * the link at the same time get different mappings. On a tie it gives the opposite of the
- * most recent assignment, so the first person gets normal, the second inverted, and so on.
+ * Inversion counter: every participant hears two of the four families inverted. PATTERNS lists the
+ * six ways to pick those two, in complementary pairs. Each new participant gets the least-used
+ * pattern (earliest in the list on a tie), so patterns go out in order 1, 2, 3, 4, 5, 6, 1, …
+ * and after every two finished participants each family has one normal and one inverted response.
+ * Finished participants always count; someone who started in the last PENDING_MINUTES and hasn't
+ * finished yet also counts, so two people opening the link at the same time get different patterns.
  */
 
 /* Shared with the app (VITE_BACKEND_KEY). It ships inside the public web page, so it only
@@ -25,6 +26,12 @@ const SHARED_KEY = 'dm2350-yf-ulLfNlKSb2XaQs8uhBFNZ';
 const PENDING_MINUTES = 60;
 const SOUNDS_PER_PARTICIPANT = 40;
 const MAPPINGS = ['normal', 'inverted'];
+/* Keep identical to INVERSION_PATTERNS in src/study/design.js. */
+const PATTERNS = [
+  'tonal+living', 'vessel+insects',
+  'tonal+vessel', 'living+insects',
+  'tonal+insects', 'living+vessel',
+];
 
 function doGet() {
   return json({ ok: true, service: 'DM2350 scooter sound test' });
@@ -42,7 +49,7 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000); /* one request at a time, so the counter never double-counts */
   try {
-    if (body.action === 'assign') return json({ ok: true, mapping: assign(body) });
+    if (body.action === 'assign') return json({ ok: true, pattern: assign(body) });
     if (body.action === 'submit') return json({ ok: true, duplicate: submit(body) });
     return json({ ok: false, error: 'Unknown action' });
   } catch (err) {
@@ -52,7 +59,7 @@ function doPost(e) {
   }
 }
 
-/* ---------- pitch mapping counter ---------- */
+/* ---------- inversion counter ---------- */
 
 function assign(b) {
   if (!b.sessionId) throw new Error('Missing sessionId');
@@ -60,33 +67,29 @@ function assign(b) {
   const rows = readObjects(sh);
 
   const existing = rows.find((r) => r.session_id === b.sessionId);
-  if (existing) return existing.mapping; /* same session asking again (e.g. a retry) */
+  if (existing) return existing.inverted_families; /* same session asking again (e.g. a retry) */
 
   const now = Date.now();
-  const counts = { normal: 0, inverted: 0 };
+  const counts = {};
+  PATTERNS.forEach((p) => { counts[p] = 0; });
   rows.forEach((r) => {
-    if (!(r.mapping in counts)) return;
+    if (!(r.inverted_families in counts)) return;
     const recent = now - new Date(r.assigned_at).getTime() < PENDING_MINUTES * 60000;
-    if (r.status === 'finished' || (r.status === 'assigned' && recent)) counts[r.mapping]++;
+    if (r.status === 'finished' || (r.status === 'assigned' && recent)) counts[r.inverted_families]++;
   });
 
-  let mapping;
-  if (counts.normal !== counts.inverted) {
-    mapping = counts.normal < counts.inverted ? 'normal' : 'inverted';
-  } else {
-    const last = rows.filter((r) => r.mapping in counts).pop();
-    mapping = last && last.mapping === 'normal' ? 'inverted' : 'normal';
-  }
+  let pattern = PATTERNS[0];
+  PATTERNS.forEach((p) => { if (counts[p] < counts[pattern]) pattern = p; });
 
   appendObjects(sh, [{
     assigned_at: new Date(),
     session_id: b.sessionId,
     participant_id: b.participantId || '',
-    mapping: mapping,
+    inverted_families: pattern,
     status: 'assigned',
     finished_at: '',
   }]);
-  return mapping;
+  return pattern;
 }
 
 /* ---------- finished session ---------- */
@@ -94,7 +97,9 @@ function assign(b) {
 function submit(b) {
   const s = b.session;
   const rows = b.rows;
-  if (!s || !s.sessionId || MAPPINGS.indexOf(s.mapping) < 0) throw new Error('Invalid session');
+  if (!s || !s.sessionId || !Array.isArray(s.blocks) || !s.blocks.every((x) => MAPPINGS.indexOf(x.mapping) >= 0)) {
+    throw new Error('Invalid session');
+  }
   if (!Array.isArray(rows) || rows.length !== SOUNDS_PER_PARTICIPANT) throw new Error('Invalid rows');
 
   const sessions = tab('Sessions');
@@ -109,8 +114,8 @@ function submit(b) {
     submitted_at: now,
     session_id: s.sessionId,
     participant_id: s.participantId,
-    mapping: s.mapping,
-    mapping_source: s.mappingSource || '',
+    inverted_families: patternOf(s),
+    assignment_source: s.assignmentSource || '',
     device: s.device,
     listening: s.listening,
     started_at: started,
@@ -127,24 +132,17 @@ function submit(b) {
     musical_training: s.about ? s.about.music : '',
     suggestions: s.feedback ? s.feedback.suggestions : '',
     queries: s.feedback ? s.feedback.queries : '',
-    follow_up_interview: s.contact ? s.contact.interview : '',
     user_agent: s.userAgent || '',
   })]);
 
-  const c = s.contact || {};
-  if (c.name || c.email) {
-    appendObjects(tab('Contacts'), [{
-      submitted_at: now,
-      session_id: s.sessionId,
-      participant_id: s.participantId,
-      name: c.name || '',
-      email: c.email || '',
-      follow_up_interview: c.interview || '',
-    }]);
-  }
-
   markFinished(s, now);
   return false;
+}
+
+/* "tonal+living": the families this participant heard inverted, in PATTERNS spelling. */
+function patternOf(s) {
+  const inv = (s.blocks || []).filter((x) => x.mapping === 'inverted').map((x) => x.family);
+  return PATTERNS.find((p) => p.split('+').every((f) => inv.indexOf(f) >= 0) && inv.length === 2) || inv.join('+');
 }
 
 /* Plain text/number values only, capped in length; the fixed columns above always win. */
@@ -172,12 +170,12 @@ function markFinished(s, now) {
       return;
     }
   }
-  /* no assignment row: the app fell back to a random mapping (backend was unreachable at the start) */
+  /* no assignment row: the app fell back to a random pattern (backend was unreachable at the start) */
   appendObjects(sh, [{
     assigned_at: new Date(s.startedAt),
     session_id: s.sessionId,
     participant_id: s.participantId,
-    mapping: s.mapping,
+    inverted_families: patternOf(s),
     status: 'finished',
     finished_at: now,
   }]);

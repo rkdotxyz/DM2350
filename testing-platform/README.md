@@ -17,9 +17,9 @@ Send participants a link. Add `?pid=P07` to pre-fill their participant ID.
 1. **Intro**: participant ID, device, listening with; optional background questions (age range, gender, the country they mostly grew up in,
    musical training, sound/audio work, e-scooter use, hearing difficulties); privacy notice; 18+ and consent tick boxes
 2. **Speaker check**: play a sound, confirm "I can hear it" (or get troubleshooting tips)
-3. **4 sound families**: each shows Set A and Set B side by side; match each sound to a battery state, then preference + 1–7 ratings
+3. **4 sound families**: each shows Set A and Set B side by side; match each sound to a battery state, then preference + 1–5 ratings
 4. **General questions**: rank the 4 families
-5. **Feedback**: suggestions, questions, follow-up interview, contact details (email required only if they say yes to the interview)
+5. **Feedback**: suggestions and questions (both optional); no name or email is collected
 6. **Thank you**: no score; shows a reference code participants can quote to see or delete their data
 
 Progress is saved in the browser, so a reload offers "Resume".
@@ -31,7 +31,7 @@ Progress is saved in the browser, so a reload offers "Resume".
 | Family order | Tonal, Living, Vessel, Insects shuffled |
 | Set A / Set B | Which of concrete / synthesized is Set A is random per family |
 | Sound order | The 5 battery states are shuffled separately within every set |
-| Pitch mapping (RQ3) | Alternates `normal` / `inverted` through a backend counter, keeping a 50/50 split (pitches mirrored around 330 Hz) |
+| Pitch mapping (RQ3) | Each participant hears 2 families normal and 2 inverted (pitches mirrored around 330 Hz). A backend counter rotates through the 6 possible pairs so every family gets equal normal and inverted responses ([details](SETUP.md#how-the-inversion-counter-works)) |
 
 Participants only see "Family 1–4" (order heard), never the family names.
 
@@ -74,7 +74,7 @@ Credit: Insects (concrete) uses a field-cricket recording from the ESC-50 datase
 | `src/study/design.js` | States, families, the shared pitch/rhythm score |
 | `src/lib/session.js` | Creates a randomized session; saves progress locally |
 | `src/lib/results.js` | Flattens a session into 40 rows (one per sound), matching the Responses tab |
-| `src/lib/api.js` | Backend calls: pitch-mapping counter and submitting results |
+| `src/lib/api.js` | Backend calls: inversion counter and submitting results |
 | `apps-script/Code.gs` | The backend: Google Apps Script attached to the results Sheet ([setup](SETUP.md)) |
 | `src/audio/` | Placeholder synthesis, file loading, single-sound player |
 | `src/screens/` | One component per step, plus `Gallery.jsx` (researcher sound gallery) |
@@ -83,7 +83,7 @@ Credit: Insects (concrete) uses a field-cricket recording from the ESC-50 datase
 ## Backend and data
 
 Results go to the **DM2350 Testing Database** Google Sheet: `Sessions` (one row per participant), `Responses`
-(40 rows per participant), `Contacts` (kept apart from answers), `Assignments` (the 50/50 pitch-mapping counter),
+(40 rows per participant; `mapping` says whether that family was normal or inverted), `Assignments` (the inversion counter),
 and an `Overview` tab with live counts. Setup and the counter are explained in [SETUP.md](SETUP.md).
 
 `VITE_BACKEND_URL` and `VITE_BACKEND_KEY` in `.env.production` point the app at the script. Without a URL (local dev),
@@ -94,12 +94,12 @@ results stay in the browser.
 - Every background question is optional: the lists have "Prefer not to say" and the country field can be left blank. Age is a range, and the country they mostly grew up in replaces nationality.
 - The hearing question is health data (special category); the form says answering it is consent to use it for this study.
 - The privacy notice on the intro screen names the contact (rkbehera@kth.se), purpose, legal basis (consent), access
-  (the 4 group members), storage (Google Sheets), the deletion date (**31 December 2026**), rights, and IMY.
+  (the 4 group members), the deletion date (**31 December 2026**) and their rights.
   If any of that changes, update the text in `src/screens/Intro.jsx` and `PRIVACY_NOTICE` in `src/lib/session.js`
   (stored per participant as `privacy_notice`).
-- Answers are pseudonymous: names and emails go only to the Contacts tab. A data request comes with the reference code
+- No names or emails are collected; answers carry only the participant ID. A data request comes with the reference code
   from the thank-you screen; find it in the `reference_code` column of Sessions, then delete that session's rows in
-  Sessions, Responses, Contacts and Assignments.
+  Sessions, Responses and Assignments.
 - By 31 December 2026, delete the Sheet's data and any exports or copies.
 
 ## Hosting
