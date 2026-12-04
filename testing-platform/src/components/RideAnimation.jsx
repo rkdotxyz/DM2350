@@ -223,8 +223,15 @@ export default function RideAnimation() {
       }, outAt + 250));
       timers.current.push(setTimeout(run, LOOP_MS));
     };
-    run();
-    return clear;
+    /* Browsers pause CSS animation in a hidden tab but keep timers running, which would put the zoom and the
+       display out of step. Stop while hidden and start again from the street when the page is visible. */
+    const onVisibility = () => {
+      clear();
+      if (document.visibilityState === 'visible') { setPhase('street'); run(); }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    if (document.visibilityState === 'visible') run();
+    return () => { clear(); document.removeEventListener('visibilitychange', onVisibility); };
   }, []);
 
   const zoomed = phase !== 'street' && phase !== 'unzoom';
